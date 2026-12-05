@@ -1,0 +1,915 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Médico - DentalClinic</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f5f8fc;
+  color: #1e2d43;
+  font-size: 12px;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 166px;
+  background: #0b2742;
+  color: #9eb2ca;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.logo {
+  padding: 16px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #1c3956;
+}
+
+.logo-icon {
+  background: #078bcb;
+  color: white;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  font-weight: bold;
+}
+
+.logo strong {
+  color: white;
+  font-size: 11px;
+}
+
+.logo small {
+  display: block;
+  font-size: 7px;
+  color: #92a9c2;
+  margin-top: 2px;
+}
+
+.role-box {
+  margin: 13px;
+  padding: 8px;
+  background: #153553;
+  border-radius: 6px;
+  font-size: 8px;
+  color: #e1ebf7;
+}
+
+.menu {
+  padding: 4px 9px;
+}
+
+.menu-item {
+  padding: 11px 9px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border-radius: 6px;
+  margin-bottom: 3px;
+  font-size: 10px;
+  cursor: pointer;
+  color: #8ea4bd;
+}
+
+.menu-item:hover {
+  background: #173b5d;
+  color: white;
+}
+
+.menu-item.active {
+  background: #078bcb;
+  color: white;
+}
+
+.sidebar-user {
+  margin: auto 9px 12px;
+  padding: 10px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: #153555;
+  border-radius: 8px;
+}
+
+.avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #008dce;
+  color: white;
+  display: grid;
+  place-items: center;
+}
+
+.sidebar-user strong {
+  font-size: 8px;
+  color: white;
+}
+
+.sidebar-user small {
+  display: block;
+  font-size: 7px;
+  color: #8da8c4;
+  margin-top: 3px;
+}
+
+/* MAIN */
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  background: white;
+  border-bottom: 1px solid #e5ebf3;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.page-title h2 {
+  font-size: 14px;
+  color: #18263a;
+}
+
+.page-title p {
+  font-size: 8px;
+  color: #7d8da3;
+  margin-top: 4px;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.search {
+  border: 1px solid #e0e8f1;
+  background: #f8fafc;
+  padding: 8px;
+  width: 205px;
+  border-radius: 6px;
+  outline: none;
+  font-size: 9px;
+}
+
+.search:focus {
+  border-color: #008dce;
+}
+
+.date {
+  padding: 7px 10px;
+  border: 1px solid #d0e8ff;
+  color: #0087c9;
+  background: #f0f8ff;
+  border-radius: 5px;
+  font-size: 8px;
+}
+
+.icon-btn {
+  background: #eff4f9;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.avatar-top {
+  background: #008dce;
+  color: white;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 9px;
+}
+
+/* CONTENT */
+.content {
+  padding: 14px 20px;
+}
+
+/* ASSIGNMENT BANNER */
+.assignment {
+  background: #0c2946;
+  color: white;
+  border-radius: 9px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.assignment-info {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+}
+
+.dot {
+  color: #00c58b;
+  font-size: 16px;
+}
+
+.assignment h3 {
+  font-size: 9px;
+  margin-bottom: 4px;
+}
+
+.assignment p {
+  font-size: 8px;
+  color: #a8bfd4;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+.btn {
+  padding: 8px 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 8px;
+}
+
+.btn-blue {
+  background: #008dce;
+  color: white;
+}
+
+.btn-dark {
+  background: #183c5e;
+  border: 1px solid #285175;
+  color: white;
+}
+
+.btn-green {
+  background: #00ae82;
+  color: white;
+}
+
+.btn:hover {
+  opacity: .85;
+}
+
+/* STATS */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.stat {
+  background: white;
+  border: 1px solid #e5ebf3;
+  padding: 12px;
+  border-radius: 9px;
+}
+
+.stat h4 {
+  font-size: 8px;
+  font-weight: normal;
+  color: #65758c;
+  text-transform: uppercase;
+}
+
+.number {
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+.stat small {
+  font-size: 8px;
+  color: #8795a8;
+  display: block;
+  margin-top: 6px;
+}
+
+.blue-text {
+  color: #008dce;
+}
+
+.green-text {
+  color: #00a984;
+}
+
+.orange-text {
+  color: #ff9e00;
+}
+
+/* CURRENT PATIENT */
+.current-patient {
+  border: 1px solid #bfe4ff;
+  border-radius: 9px;
+  background: white;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.patient-strip {
+  background: #eef8ff;
+  border-bottom: 1px solid #d7edff;
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 12px;
+  font-size: 8px;
+  color: #007fc0;
+  gap: 8px;
+}
+
+.patient-content {
+  padding: 13px 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 105px;
+}
+
+.patient-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.patient-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #e3f4ff;
+  color: #008dce;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.patient-info h3 {
+  font-size: 11px;
+  color: #1c2c43;
+  margin-bottom: 4px;
+}
+
+.patient-info p {
+  font-size: 8px;
+  color: #8190a5;
+  line-height: 1.6;
+}
+
+.patient-info .diagnosis {
+  color: #007ec0;
+}
+
+.procedure {
+  border: 1px solid #e4ebf3;
+  background: #f8fafc;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.procedure small {
+  font-size: 7px;
+  color: #77879d;
+}
+
+.procedure strong {
+  display: block;
+  font-size: 8px;
+  margin: 5px 0;
+  color: #283951;
+}
+
+.procedure p {
+  font-size: 8px;
+  color: #8290a5;
+}
+
+.patient-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.patient-actions button {
+  white-space: nowrap;
+}
+
+/* APPOINTMENTS */
+.agenda {
+  background: white;
+  border: 1px solid #e4ebf3;
+  border-radius: 9px;
+  padding: 14px;
+}
+
+.agenda-header {
+  margin-bottom: 10px;
+}
+
+.agenda-header h3 {
+  font-size: 10px;
+}
+
+.agenda-header p {
+  color: #8291a6;
+  font-size: 8px;
+  margin-top: 4px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+thead {
+  background: #f7f9fc;
+}
+
+th {
+  text-align: left;
+  padding: 9px;
+  font-size: 7px;
+  color: #5c6e87;
+}
+
+td {
+  border-bottom: 1px solid #f0f3f7;
+  padding: 10px 9px;
+  font-size: 8px;
+  color: #52627a;
+}
+
+td strong {
+  color: #26354b;
+  display: block;
+  margin-bottom: 3px;
+}
+
+td small {
+  color: #8a98aa;
+  font-size: 7px;
+}
+
+.time {
+  color: #008dce;
+  font-weight: bold;
+}
+
+.state {
+  padding: 5px 7px;
+  border-radius: 4px;
+  font-size: 7px;
+  white-space: nowrap;
+}
+
+.wait {
+  background: #fff1c9;
+  color: #b77c00;
+}
+
+.confirmed {
+  background: #e7f2ff;
+  color: #0076bd;
+}
+
+.finished {
+  background: #ddf8e8;
+  color: #009253;
+}
+
+.link {
+  color: #007ec4;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+@media(max-width: 1000px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .patient-content {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .patient-actions {
+    flex-direction: row;
+    grid-column: 1 / -1;
+  }
+
+  .patient-actions button {
+    flex: 1;
+  }
+}
+
+@media(max-width: 700px) {
+  .sidebar {
+    width: 55px;
+  }
+
+  .logo {
+    justify-content: center;
+    padding: 12px 4px;
+  }
+
+  .logo div:not(.logo-icon),
+  .role-box,
+  .menu-item span:not(:first-child),
+  .sidebar-user div:not(.avatar) {
+    display: none;
+  }
+
+  .menu {
+    padding: 5px;
+  }
+
+  .menu-item {
+    justify-content: center;
+    padding: 12px 4px;
+  }
+
+  .sidebar-user {
+    justify-content: center;
+    padding: 7px 3px;
+  }
+
+  .topbar {
+    padding: 10px;
+  }
+
+  .page-title p {
+    display: none;
+  }
+
+  .search {
+    width: 125px;
+  }
+
+  .content {
+    padding: 10px;
+  }
+
+  .assignment {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actions button {
+    flex: 1;
+  }
+
+  .patient-content {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-actions {
+    grid-column: auto;
+  }
+
+  .date {
+    display: none;
+  }
+}
+
+@media(max-width: 420px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-strip {
+    flex-direction: column;
+  }
+
+  .patient-actions {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+  <!-- MENU LATERAL -->
+  <aside class="sidebar">
+
+    <div class="logo">
+      <div class="logo-icon">D</div>
+      <div>
+        <strong>DentalClinic</strong>
+        <small>GESTIÓN ODONTOLÓGICA</small>
+      </div>
+    </div>
+
+    <div class="role-box">● &nbsp; ROL: MÉDICO / ODONTÓLOGO</div>
+
+    <nav class="menu">
+      <div class="menu-item active" onclick="cambiarMenu(this)">
+        <span>▦</span>
+        <span>Dashboard General</span>
+      </div>
+
+      <div class="menu-item" onclick="cambiarMenu(this)">
+        <span>♟</span>
+        <span>Gestión Pacientes</span>
+      </div>
+
+      <div class="menu-item" onclick="cambiarMenu(this)">
+        <span>▣</span>
+        <span>Gestión Médicos</span>
+      </div>
+
+      <div class="menu-item" onclick="cambiarMenu(this)">
+        <span>▤</span>
+        <span>Agenda y Citas</span>
+      </div>
+
+      <div class="menu-item" onclick="cambiarMenu(this)">
+        <span>✦</span>
+        <span>Odontograma & Servicios</span>
+      </div>
+
+      <div class="menu-item" onclick="cambiarMenu(this)">
+        <span>♙</span>
+        <span>Perfil & Registro</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-user">
+      <div class="avatar">D</div>
+      <div>
+        <strong>Dr. Alejandro R.</strong>
+        <small>Clínica OdontoCare v2.4</small>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- PANEL PRINCIPAL -->
+  <main class="main">
+
+    <header class="topbar">
+
+      <div class="page-title">
+        <h2>Panel Médico · Dr. Pepito Morales</h2>
+        <p>Turno Matutino (08:00 - 14:00) · Sillón Box 2 Asignado</p>
+      </div>
+
+      <div class="top-actions">
+        <input
+          class="search"
+          id="buscador"
+          type="text"
+          placeholder="⌕ Buscar paciente, cita o historia clínica..."
+        >
+
+        <div class="date">14 Nov 2026 · Hoy</div>
+        <div class="icon-btn" onclick="alert('Notificaciones')">♟</div>
+        <div class="avatar-top">DC</div>
+      </div>
+
+    </header>
+
+    <div class="content">
+
+      <!-- SILLÓN ASIGNADO -->
+      <section class="assignment">
+
+        <div class="assignment-info">
+          <span class="dot">●</span>
+          <div>
+            <h3>Sillón Quirúrgico Asignado: Box Dental 02 (Ortodoncia)</h3>
+            <p>Asistente Dental: Enf. Mariana López · Estado de esterilización de instrumental: Óptimo</p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-blue" onclick="abrirOdontograma()">Abrir Odontograma</button>
+          <button class="btn btn-dark" onclick="prescripcion()">＋ Prescripción</button>
+        </div>
+
+      </section>
+
+      <!-- ESTADÍSTICAS -->
+      <section class="stats">
+
+        <div class="stat">
+          <h4>Citas citas hoy</h4>
+          <div class="number blue-text">12</div>
+          <small><span class="green-text">3 ya atendidas · 9 pendientes</span></small>
+        </div>
+
+        <div class="stat">
+          <h4>Tiempo promedio / cita</h4>
+          <div class="number">34 <span style="font-size:10px">min</span></div>
+          <small>Puntualidad en agenda: <span class="blue-text">96%</span></small>
+        </div>
+
+        <div class="stat">
+          <h4>Tratamientos activos</h4>
+          <div class="number green-text">28</div>
+          <small>18 Ortodoncia · 10 Prótesis</small>
+        </div>
+
+        <div class="stat">
+          <h4>Historias por cerrar</h4>
+          <div class="number orange-text">2</div>
+          <small><span class="orange-text">Pendientes de firma digital</span></small>
+        </div>
+
+      </section>
+
+      <!-- PACIENTE ACTUAL -->
+      <section class="current-patient">
+
+        <div class="patient-strip">
+          <strong>● &nbsp; PACIENTE ACTUAL EN SILLÓN 2 · CONSULTA EN PROGRESO (09:00 - 09:45 AM)</strong>
+          <strong>Tiempo transcurrido: 22 min</strong>
+        </div>
+
+        <div class="patient-content">
+
+          <div class="patient-info">
+            <div class="patient-avatar">SV</div>
+            <div>
+              <h3>Pedrito Valencia Mendoza</h3>
+              <p>Expediente: 24 años · Femenino · Alergias: <span class="green-text">Ninguna conocida</span></p>
+              <p class="diagnosis">
+                Diagnóstico principal: Maloclusión Clase II · Plan: Ortodoncia vestibular maxilar
+              </p>
+            </div>
+          </div>
+
+          <div class="procedure">
+            <small>PROCEDIMIENTO EN CURSO</small>
+            <strong>Cambio de arco NiTi 0.16 sup.</strong>
+            <p>Ligaduras elásticas celestes</p>
+          </div>
+
+          <div class="patient-actions">
+            <button class="btn btn-blue" onclick="abrirOdontograma()">Abrir Odontograma</button>
+            <button class="btn btn-green" onclick="finalizarConsulta()">Finalizar & Cargar Honorarios</button>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- AGENDA -->
+      <section class="agenda">
+
+        <div class="agenda-header">
+          <h3>Agenda de Pacientes de Hoy · Dr. Alejandro R.</h3>
+          <p>Secuencia de pacientes programados para el turno matutino</p>
+        </div>
+
+        <div class="table-wrap">
+
+          <table id="tablaAgenda">
+
+            <thead>
+              <tr>
+                <th>HORA</th>
+                <th>PACIENTE</th>
+                <th>TRATAMIENTO A REALIZAR</th>
+                <th>HISTORIAL CLÍNICO</th>
+                <th>ESTADO</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr>
+                <td class="time">10:00 AM</td>
+                <td>
+                  <strong>Hernán Hernández Castro</strong>
+                  <small>Exp: OD-3811 · 31 años</small>
+                </td>
+                <td>Cementado de tubos molares #16 y #26</td>
+                <td><span class="link" onclick="verHistoria('Hernán Hernández Castro')">Ver Ficha & Radiografía</span></td>
+                <td><span class="state wait">En Sala de Espera</span></td>
+              </tr>
+
+              <tr>
+                <td class="time">11:00 AM</td>
+                <td>
+                  <strong>Alejandra Garza Romero</strong>
+                  <small>Exp: OD-4318 · 19 años</small>
+                </td>
+                <td>Control mensual alineadores invisibles</td>
+                <td><span class="link" onclick="verHistoria('Alejandra Garza Romero')">Ver Ficha & Escáner 3D</span></td>
+                <td><span class="state confirmed">Confirmada</span></td>
+              </tr>
+
+              <tr>
+                <td class="time">12:15 PM</td>
+                <td>
+                  <strong>Daniel Cordero Paz</strong>
+                  <small>Exp: OD-2994 · 42 años</small>
+                </td>
+                <td>Retiro de brackets & molde de contención</td>
+                <td><span class="link" onclick="verHistoria('Daniel Cordero Paz')">Ver Ficha & Fotos Finales</span></td>
+                <td><span class="state confirmed">Confirmada</span></td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+</div>
+
+<script>
+  // CAMBIAR OPCIÓN DEL MENÚ
+  function cambiarMenu(elemento) {
+    document.querySelectorAll(".menu-item").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    elemento.classList.add("active");
+  }
+
+  // BUSCADOR DE PACIENTES EN LA AGENDA
+  document.getElementById("buscador").addEventListener("input", function() {
+    const texto = this.value.toLowerCase();
+
+    document.querySelectorAll("#tablaAgenda tbody tr").forEach(fila => {
+      fila.style.display = fila.textContent.toLowerCase().includes(texto)
+        ? ""
+        : "none";
+    });
+  });
+
+  // BOTÓN ODONTOGRAMA
+  function abrirOdontograma() {
+    alert("Se abrirá el odontograma del paciente actual.");
+  }
+
+  // PRESCRIPCIÓN
+  function prescripcion() {
+    alert("Se abrirá el módulo de prescripciones.");
+  }
+
+  // FINALIZAR CONSULTA
+  function finalizarConsulta() {
+    const confirmar = confirm("¿Desea finalizar la consulta actual?");
+
+    if (confirmar) {
+      alert("Consulta finalizada. Se abrirá el apartado de honorarios.");
+    }
+  }
+
+  // HISTORIAL CLÍNICO
+  function verHistoria(nombre) {
+    alert("Abriendo historial clínico de: " + nombre);
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,958 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión de Pacientes - DentalClinic</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: #f5f8fc;
+  color: #1e2d43;
+  font-size: 12px;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 166px;
+  background: #0b2742;
+  color: #91a7c0;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 14px;
+  border-bottom: 1px solid #1c3956;
+}
+
+.logo-icon {
+  background: #078bcb;
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.logo strong {
+  color: white;
+  font-size: 11px;
+}
+
+.logo small {
+  display: block;
+  color: #92a9c2;
+  font-size: 7px;
+  margin-top: 2px;
+}
+
+.role-box {
+  margin: 13px;
+  padding: 8px;
+  border-radius: 6px;
+  background: #153553;
+  color: #e0ebf7;
+  font-size: 8px;
+}
+
+.menu {
+  padding: 4px 9px;
+}
+
+.menu-item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 11px 9px;
+  border-radius: 6px;
+  margin-bottom: 3px;
+  font-size: 10px;
+  cursor: pointer;
+  color: #8ea4bd;
+}
+
+.menu-item:hover {
+  background: #173b5d;
+  color: white;
+}
+
+.menu-item.active {
+  background: #078bcb;
+  color: white;
+}
+
+.sidebar-user {
+  margin: auto 9px 12px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #153555;
+  border-radius: 8px;
+}
+
+.avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #008dce;
+  color: white;
+  display: grid;
+  place-items: center;
+}
+
+.sidebar-user strong {
+  color: white;
+  font-size: 8px;
+}
+
+.sidebar-user small {
+  display: block;
+  color: #8da8c4;
+  font-size: 7px;
+  margin-top: 3px;
+}
+
+/* MAIN */
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  background: white;
+  border-bottom: 1px solid #e5ebf3;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.page-title h2 {
+  color: #18263a;
+  font-size: 14px;
+}
+
+.page-title p {
+  color: #7e8da3;
+  font-size: 8px;
+  margin-top: 4px;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.global-search {
+  width: 205px;
+  padding: 8px;
+  border: 1px solid #e0e8f1;
+  background: #f8fafc;
+  border-radius: 6px;
+  font-size: 9px;
+  outline: none;
+}
+
+.global-search:focus {
+  border-color: #008dce;
+}
+
+.date {
+  padding: 7px 10px;
+  border: 1px solid #d0e8ff;
+  color: #0087c9;
+  background: #f0f8ff;
+  border-radius: 5px;
+  font-size: 8px;
+}
+
+.icon-btn {
+  padding: 8px;
+  background: #eff4f9;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.avatar-top {
+  background: #008dce;
+  color: white;
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 9px;
+}
+
+/* CONTENT */
+.content {
+  padding: 16px 20px;
+}
+
+/* SEARCH + FILTER */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px;
+  background: white;
+  border: 1px solid #e4ebf3;
+  border-radius: 9px;
+  margin-bottom: 12px;
+}
+
+.toolbar-left {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.patient-search {
+  width: 235px;
+  max-width: 100%;
+  border: 1px solid #d7e2ee;
+  border-radius: 6px;
+  padding: 9px;
+  font-size: 9px;
+  outline: none;
+}
+
+.patient-search:focus {
+  border-color: #008dce;
+}
+
+.filters {
+  display: flex;
+  gap: 2px;
+  background: #f0f4f9;
+  padding: 3px;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.filter {
+  padding: 7px 9px;
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  color: #718198;
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+.filter.active {
+  background: white;
+  color: #008dce;
+}
+
+.new-patient {
+  background: #008dce;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 14px;
+  font-size: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.new-patient:hover {
+  background: #0577b2;
+}
+
+/* TABLE */
+.patient-table-card {
+  background: white;
+  border: 1px solid #e4ebf3;
+  border-radius: 9px;
+  padding: 14px;
+  min-height: 415px;
+  display: flex;
+  flex-direction: column;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 780px;
+}
+
+thead {
+  background: #f7f9fc;
+}
+
+th {
+  text-align: left;
+  color: #60718a;
+  font-size: 7px;
+  padding: 10px;
+  white-space: nowrap;
+}
+
+td {
+  border-bottom: 1px solid #edf1f6;
+  padding: 12px 10px;
+  font-size: 8px;
+  color: #53637b;
+  vertical-align: middle;
+}
+
+tbody tr {
+  transition: background .15s;
+}
+
+tbody tr:hover {
+  background: #f8fbff;
+}
+
+tbody tr:first-child {
+  background: #f5faff;
+}
+
+.patient-id {
+  color: #008dce;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.patient-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 145px;
+}
+
+.patient-avatar {
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 8px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.patient-name {
+  color: #1f2e44;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 3px;
+  white-space: nowrap;
+}
+
+.patient-contact {
+  color: #8997aa;
+  display: block;
+  font-size: 7px;
+  white-space: nowrap;
+}
+
+.treatment {
+  color: #26364c;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.treatment-detail {
+  color: #8593a7;
+  font-size: 7px;
+  display: block;
+  white-space: nowrap;
+}
+
+.status {
+  display: inline-block;
+  padding: 5px 7px;
+  border-radius: 4px;
+  font-size: 7px;
+  white-space: nowrap;
+}
+
+.in-treatment {
+  background: #dcfce9;
+  color: #00944f;
+}
+
+.control {
+  background: #fff1c9;
+  color: #b57c00;
+}
+
+.discharge {
+  background: #dff2ff;
+  color: #007bc0;
+}
+
+.record-btn {
+  background: #f0f5fa;
+  border: none;
+  padding: 6px 8px;
+  border-radius: 4px;
+  color: #51637a;
+  cursor: pointer;
+  font-size: 7px;
+}
+
+.record-btn:hover {
+  background: #008dce;
+  color: white;
+}
+
+.pagination-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 18px;
+  gap: 10px;
+}
+
+.pagination-info {
+  color: #8190a5;
+  font-size: 8px;
+}
+
+.pagination {
+  display: flex;
+  gap: 4px;
+}
+
+.page-btn {
+  border: none;
+  background: #f0f4f9;
+  color: #52647c;
+  border-radius: 5px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 8px;
+}
+
+.page-btn.active {
+  background: #008dce;
+  color: white;
+}
+
+.page-btn:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.no-results {
+  text-align: center;
+  padding: 30px;
+  color: #8190a5;
+  font-size: 10px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 1050px) {
+  .toolbar {
+    flex-wrap: wrap;
+  }
+
+  .toolbar-left {
+    flex-wrap: wrap;
+  }
+}
+
+@media(max-width: 700px) {
+  .sidebar {
+    width: 55px;
+  }
+
+  .logo {
+    justify-content: center;
+    padding: 12px 4px;
+  }
+
+  .logo div:not(.logo-icon),
+  .role-box,
+  .menu-item span:not(:first-child),
+  .sidebar-user div:not(.avatar) {
+    display: none;
+  }
+
+  .menu {
+    padding: 5px;
+  }
+
+  .menu-item {
+    justify-content: center;
+    padding: 12px 4px;
+  }
+
+  .sidebar-user {
+    justify-content: center;
+    padding: 7px 3px;
+  }
+
+  .topbar {
+    padding: 10px;
+  }
+
+  .page-title p {
+    display: none;
+  }
+
+  .global-search {
+    width: 120px;
+  }
+
+  .content {
+    padding: 10px;
+  }
+
+  .toolbar-left {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .patient-search {
+    width: 100%;
+  }
+
+  .filters {
+    width: 100%;
+  }
+
+  .new-patient {
+    width: 100%;
+  }
+
+  .date {
+    display: none;
+  }
+
+  .pagination-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="logo">
+      <div class="logo-icon">D</div>
+      <div>
+        <strong>DentalClinic</strong>
+        <small>GESTIÓN ODONTOLÓGICA</small>
+      </div>
+    </div>
+
+    <div class="role-box">● &nbsp; ROL: ADMINISTRADOR</div>
+
+    <nav class="menu">
+
+      <div class="menu-item" onclick="cambiarMenu(this)">
+        <span>▦</span>
+        <span>Dashboard General</span>
+      </div>
+
+      <div class="menu-item active" onclick="cambiarMenu(this)">
+        <span>♟</span>
+        <span>Gestión Pacientes</span>
+      </div>
+
+      <div class="menu-item" onclick="cambiarMenu(this)">
+        <span>▣</span>
+        <span>Gestión Médicos</span>
+      </div>
+
+      <div class="menu-item" onclick="cambiarMenu(this)">
+        <span>▤</span>
+        <span>Agenda y Citas</span>
+      </div>
+
+      <div class="menu-item" onclick="cambiarMenu(this)">
+        <span>✦</span>
+        <span>Odontograma & Servicios</span>
+      </div>
+
+      <div class="menu-item" onclick="cambiarMenu(this)">
+        <span>♙</span>
+        <span>Perfil & Registro</span>
+      </div>
+
+    </nav>
+
+    <div class="sidebar-user">
+      <div class="avatar">L</div>
+      <div>
+        <strong>Lic. Rayo McQueen</strong>
+        <small>Clínica OdontoCare v2.4</small>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <header class="topbar">
+
+      <div class="page-title">
+        <h2>Gestión de Pacientes & Expedientes</h2>
+        <p>Directorio clínico digitalizado de pacientes e historias odontológicas</p>
+      </div>
+
+      <div class="top-actions">
+        <input
+          class="global-search"
+          placeholder="⌕ Buscar paciente, cita o historia clínica..."
+        >
+
+        <div class="date">14 Nov 2026 · Hoy</div>
+        <div class="icon-btn" onclick="alert('Notificaciones')">♟</div>
+        <div class="avatar-top">DC</div>
+      </div>
+
+    </header>
+
+    <div class="content">
+
+      <!-- BUSQUEDA Y FILTROS -->
+      <section class="toolbar">
+
+        <div class="toolbar-left">
+
+          <input
+            type="text"
+            id="patientSearch"
+            class="patient-search"
+            placeholder="⌕  Buscar paciente..."
+          >
+
+          <div class="filters">
+            <button class="filter active" data-filter="Todos" onclick="filtrarPacientes(this)">
+              Todos (1,248)
+            </button>
+
+            <button class="filter" data-filter="En Tratamiento" onclick="filtrarPacientes(this)">
+              En Tratamiento (412)
+            </button>
+
+            <button class="filter" data-filter="En Control" onclick="filtrarPacientes(this)">
+              En Control (620)
+            </button>
+
+            <button class="filter" data-filter="Alta" onclick="filtrarPacientes(this)">
+              Alta (216)
+            </button>
+          </div>
+
+        </div>
+
+        <button class="new-patient" onclick="nuevoPaciente()">
+          + Nuevo Paciente
+        </button>
+
+      </section>
+
+      <!-- TABLA -->
+      <section class="patient-table-card">
+
+        <div class="table-wrap">
+
+          <table id="patientTable">
+
+            <thead>
+              <tr>
+                <th>EXPEDIENTE</th>
+                <th>PACIENTE / CONTACTO</th>
+                <th>EDAD / SEXO</th>
+                <th>TRATAMIENTO PRINCIPAL</th>
+                <th>ODONTÓLOGO ASIGNADO</th>
+                <th>ESTADO</th>
+                <th>ACCIONES</th>
+              </tr>
+            </thead>
+
+            <tbody id="patientBody">
+
+              <tr data-status="En Tratamiento">
+                <td class="patient-id">#OD-4092</td>
+
+                <td>
+                  <div class="patient-cell">
+                    <div class="patient-avatar" style="background:#008dce">CP</div>
+                    <div>
+                      <span class="patient-name">Checo Pérez</span>
+                      <span class="patient-contact">Checos@email.com · 55-4123-8890</span>
+                    </div>
+                  </div>
+                </td>
+
+                <td>24 años · Femenino</td>
+
+                <td>
+                  <span class="treatment">Ortodoncia Vestibular</span>
+                  <span class="treatment-detail">Fase 4 · Última cita Hoy 09:00</span>
+                </td>
+
+                <td>Dr. Alejandro Morales</td>
+
+                <td><span class="status in-treatment">En Tratamiento</span></td>
+
+                <td><button class="record-btn" onclick="verFicha('Checo Pérez')">Ficha</button></td>
+              </tr>
+
+              <tr data-status="En Tratamiento">
+                <td class="patient-id">#OD-3811</td>
+
+                <td>
+                  <div class="patient-cell">
+                    <div class="patient-avatar" style="background:#263348">LM</div>
+                    <div>
+                      <span class="patient-name">Lopez Mateo</span>
+                      <span class="patient-contact">mateo@email.com · 55-9872-3341</span>
+                    </div>
+                  </div>
+                </td>
+
+                <td>31 años · Masculino</td>
+
+                <td>
+                  <span class="treatment">Ortodoncia Metálica</span>
+                  <span class="treatment-detail">Fase 2 · Cita: Hoy 11:00</span>
+                </td>
+
+                <td>Dr. Alejandro Morales</td>
+
+                <td><span class="status in-treatment">En Tratamiento</span></td>
+
+                <td><button class="record-btn" onclick="verFicha('Lopez Mateo')">Ficha</button></td>
+              </tr>
+
+              <tr data-status="En Control">
+                <td class="patient-id">#OD-4209</td>
+
+                <td>
+                  <div class="patient-cell">
+                    <div class="patient-avatar" style="background:#009d91">CN</div>
+                    <div>
+                      <span class="patient-name">Camila Navarro</span>
+                      <span class="patient-contact">camila.navarro@email.com · 55-6671-9022</span>
+                    </div>
+                  </div>
+                </td>
+
+                <td>28 años · Femenino</td>
+
+                <td>
+                  <span class="treatment">Endodoncia Molar #46</span>
+                  <span class="treatment-detail">Sesión 2 de 2 · Cita: Hoy 10:15</span>
+                </td>
+
+                <td>Dr. Ricardo Salinas</td>
+
+                <td><span class="status control">En Control</span></td>
+
+                <td><button class="record-btn" onclick="verFicha('Camila Navarro')">Ficha</button></td>
+              </tr>
+
+              <tr data-status="Alta">
+                <td class="patient-id">#OD-3184</td>
+
+                <td>
+                  <div class="patient-cell">
+                    <div class="patient-avatar" style="background:#6659ef">CG</div>
+                    <div>
+                      <span class="patient-name">Chapo Guzmán</span>
+                      <span class="patient-contact">Chapo.gtz@email.com · 55-2234-7711</span>
+                    </div>
+                  </div>
+                </td>
+
+                <td>45 años · Masculino</td>
+
+                <td>
+                  <span class="treatment">Implante Osteointegrado</span>
+                  <span class="treatment-detail">Corona Zirconia colocada</span>
+                </td>
+
+                <td>Dra. Claudia Benítez</td>
+
+                <td><span class="status discharge">Alta Médica</span></td>
+
+                <td><button class="record-btn" onclick="verFicha('Chapo Guzmán')">Ficha</button></td>
+              </tr>
+
+              <tr data-status="En Tratamiento">
+                <td class="patient-id">#OD-4415</td>
+
+                <td>
+                  <div class="patient-cell">
+                    <div class="patient-avatar" style="background:#ef4298">LP</div>
+                    <div>
+                      <span class="patient-name">Lucía Paredes Pinos</span>
+                      <span class="patient-contact">lucia.paredes@email.com · 55-8821-3341</span>
+                    </div>
+                  </div>
+                </td>
+
+                <td>8 años · Femenino</td>
+
+                <td>
+                  <span class="treatment">Odontopediatría</span>
+                  <span class="treatment-detail">Sellantes de fosas y fisuras</span>
+                </td>
+
+                <td>Dra. Elena Ríos</td>
+
+                <td><span class="status in-treatment">En Tratamiento</span></td>
+
+                <td><button class="record-btn" onclick="verFicha('Lucía Paredes Pinos')">Ficha</button></td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+          <div id="noResults" class="no-results" style="display:none">
+            No se encontraron pacientes con esos criterios.
+          </div>
+
+        </div>
+
+        <!-- PAGINACIÓN -->
+        <div class="pagination-footer">
+
+          <div class="pagination-info" id="paginationInfo">
+            Mostrando 1 a 5 de 1,248 pacientes registrados
+          </div>
+
+          <div class="pagination">
+            <button class="page-btn" onclick="cambiarPagina(-1)" id="prevBtn">&lt;</button>
+            <button class="page-btn active" onclick="irPagina(1)">1</button>
+            <button class="page-btn" onclick="irPagina(2)">2</button>
+            <button class="page-btn" onclick="irPagina(3)">3</button>
+            <button class="page-btn" onclick="cambiarPagina(1)" id="nextBtn">&gt;</button>
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script>
+  let filtroActual = "Todos";
+
+  // MENÚ
+  function cambiarMenu(elemento) {
+    document.querySelectorAll(".menu-item").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    elemento.classList.add("active");
+  }
+
+  // FILTRAR PACIENTES
+  function filtrarPacientes(boton) {
+    document.querySelectorAll(".filter").forEach(btn => {
+      btn.classList.remove("active");
+    });
+
+    boton.classList.add("active");
+    filtroActual = boton.dataset.filter;
+
+    buscarPacientes();
+  }
+
+  // BUSCADOR
+  document.getElementById("patientSearch").addEventListener("input", buscarPacientes);
+
+  function buscarPacientes() {
+    const texto = document.getElementById("patientSearch").value.toLowerCase();
+    const filas = document.querySelectorAll("#patientBody tr");
+
+    let encontrados = 0;
+
+    filas.forEach(fila => {
+      const coincideTexto = fila.textContent.toLowerCase().includes(texto);
+      const coincideFiltro = filtroActual === "Todos" || fila.dataset.status === filtroActual;
+
+      if (coincideTexto && coincideFiltro) {
+        fila.style.display = "";
+        encontrados++;
+      } else {
+        fila.style.display = "none";
+      }
+    });
+
+    document.getElementById("noResults").style.display =
+      encontrados === 0 ? "block" : "none";
+
+    document.getElementById("paginationInfo").textContent =
+      "Mostrando " + encontrados + " pacientes en esta vista";
+  }
+
+  // NUEVO PACIENTE
+  function nuevoPaciente() {
+    alert("Aquí se abrirá el formulario de registro de un nuevo paciente.");
+  }
+
+  // FICHA
+  function verFicha(nombre) {
+    alert("Abriendo expediente clínico del paciente: " + nombre);
+  }
+
+  // PAGINACIÓN DEMOSTRATIVA
+  let paginaActual = 1;
+
+  function irPagina(numero) {
+    paginaActual = numero;
+    alert("Página " + numero + ". La paginación se conectará al listado completo.");
+  }
+
+  function cambiarPagina(direccion) {
+    paginaActual += direccion;
+
+    if (paginaActual < 1) paginaActual = 1;
+
+    alert("Página " + paginaActual);
+  }
+</script>
+
+</body>
+</html>
