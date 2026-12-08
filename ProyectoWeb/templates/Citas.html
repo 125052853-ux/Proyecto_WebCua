@@ -1,690 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agenda de Citas - DentalClinic</title>
-
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-body {
-  background: #f5f8fc;
-  color: #1e2d43;
-  font-size: 12px;
-}
-
-.layout {
-  display: flex;
-  min-height: 100vh;
-}
-
-/* BARRA LATERAL */
-.sidebar {
-  width: 166px;
-  background: #0b2742;
-  color: #91a7c0;
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 16px 14px;
-  border-bottom: 1px solid #1c3956;
-}
-
-.logo-icon {
-  background: #078bcb;
-  color: white;
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
-  display: grid;
-  place-items: center;
-  font-weight: bold;
-}
-
-.logo strong {
-  color: white;
-  font-size: 11px;
-}
-
-.logo small {
-  display: block;
-  color: #92a9c2;
-  font-size: 7px;
-  margin-top: 2px;
-}
-
-.role-box {
-  margin: 13px;
-  padding: 8px;
-  border-radius: 6px;
-  background: #153553;
-  color: #e0ebf7;
-  font-size: 8px;
-}
-
-.menu {
-  padding: 4px 9px;
-}
-
-.menu-item {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  padding: 11px 9px;
-  border-radius: 6px;
-  margin-bottom: 3px;
-  font-size: 10px;
-  cursor: pointer;
-  color: #8ea4bd;
-}
-
-.menu-item:hover {
-  background: #173b5d;
-  color: white;
-}
-
-.menu-item.active {
-  background: #078bcb;
-  color: white;
-}
-
-.sidebar-user {
-  margin: auto 9px 12px;
-  padding: 10px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: #153555;
-  border-radius: 8px;
-}
-
-.avatar {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #008dce;
-  color: white;
-  display: grid;
-  place-items: center;
-}
-
-.sidebar-user strong {
-  color: white;
-  font-size: 8px;
-}
-
-.sidebar-user small {
-  display: block;
-  color: #8da8c4;
-  font-size: 7px;
-  margin-top: 3px;
-}
-
-/* CONTENIDO */
-.main {
-  flex: 1;
-  min-width: 0;
-}
-
-.topbar {
-  background: white;
-  border-bottom: 1px solid #e5ebf3;
-  padding: 12px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.page-title h2 {
-  color: #18263a;
-  font-size: 14px;
-}
-
-.page-title p {
-  color: #7e8da3;
-  font-size: 8px;
-  margin-top: 4px;
-}
-
-.top-actions {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.global-search {
-  width: 205px;
-  padding: 8px;
-  border: 1px solid #e0e8f1;
-  background: #f8fafc;
-  border-radius: 6px;
-  font-size: 9px;
-  outline: none;
-}
-
-.global-search:focus {
-  border-color: #008dce;
-}
-
-.date-top {
-  padding: 7px 10px;
-  border: 1px solid #d0e8ff;
-  color: #0087c9;
-  background: #f0f8ff;
-  border-radius: 5px;
-  font-size: 8px;
-  white-space: nowrap;
-}
-
-.icon-btn {
-  padding: 8px;
-  background: #eff4f9;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.avatar-top {
-  background: #008dce;
-  color: white;
-  padding: 8px;
-  border-radius: 6px;
-  font-size: 9px;
-}
-
-.content {
-  padding: 16px 20px;
-}
-
-/* CONTROLES DE AGENDA */
-.toolbar {
-  background: white;
-  border: 1px solid #e4ebf3;
-  border-radius: 9px;
-  padding: 10px 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.date-control {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.date-btn {
-  background: #f0f4f9;
-  border: none;
-  color: #435771;
-  width: 26px;
-  height: 26px;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-.date-btn:hover {
-  background: #e2efff;
-}
-
-.date-display {
-  color: #007fc1;
-  font-size: 9px;
-  font-weight: bold;
-  padding: 8px 13px;
-  background: #f4faff;
-  border: 1px solid #d7eafa;
-  border-radius: 5px;
-  white-space: nowrap;
-}
-
-.view-options {
-  display: flex;
-  gap: 3px;
-  background: #f1f5f9;
-  padding: 3px;
-  border-radius: 6px;
-}
-
-.view-btn {
-  background: transparent;
-  border: none;
-  color: #718198;
-  font-size: 8px;
-  padding: 7px 10px;
-  cursor: pointer;
-  border-radius: 5px;
-  white-space: nowrap;
-}
-
-.view-btn.active {
-  background: white;
-  color: #008dce;
-  box-shadow: 0 1px 3px #dfe8f2;
-}
-
-.legend {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  font-size: 8px;
-  color: #5d6f86;
-  white-space: nowrap;
-}
-
-.legend span {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.dot {
-  font-size: 10px;
-}
-
-.dot.green { color: #16a34a; }
-.dot.orange { color: #f59e0b; }
-.dot.blue { color: #008dce; }
-
-.add-btn {
-  background: #008dce;
-  border: none;
-  color: white;
-  padding: 9px 13px;
-  border-radius: 6px;
-  font-size: 9px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.add-btn:hover {
-  background: #0577b2;
-}
-
-/* COLUMNAS DE AGENDA */
-.agenda-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.chair {
-  background: white;
-  border: 1px solid #e4ebf3;
-  border-radius: 9px;
-  overflow: hidden;
-  min-height: 425px;
-}
-
-.chair-header {
-  background: #f4faff;
-  padding: 11px 12px;
-  border-bottom: 1px solid #e7eef6;
-}
-
-.chair-title {
-  font-size: 9px;
-  color: #263950;
-  font-weight: bold;
-  margin-bottom: 3px;
-}
-
-.chair-subtitle {
-  color: #8090a5;
-  font-size: 7px;
-}
-
-.chair-body {
-  padding: 8px;
-}
-
-.appointment {
-  border: 1px solid;
-  border-radius: 7px;
-  padding: 10px;
-  margin-bottom: 8px;
-  cursor: pointer;
-  transition: .15s;
-}
-
-.appointment:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 2px 7px #e3eaf2;
-}
-
-.appointment.completed {
-  background: #f5f7fa;
-  border-color: #e3eaf2;
-}
-
-.appointment.in-chair {
-  background: #f0fdf4;
-  border-color: #86efac;
-}
-
-.appointment.waiting {
-  background: #fffbeb;
-  border-color: #fcd34d;
-}
-
-.appointment.confirmed {
-  background: #eff6ff;
-  border-color: #bfdbfe;
-}
-
-.appointment.cancelled {
-  background: #fff5f5;
-  border-color: #fecaca;
-}
-
-.appointment-time {
-  font-size: 8px;
-  font-weight: bold;
-  margin-bottom: 5px;
-}
-
-.completed .appointment-time { color: #64748b; }
-.in-chair .appointment-time { color: #16a34a; }
-.waiting .appointment-time { color: #d97706; }
-.confirmed .appointment-time { color: #2563eb; }
-.cancelled .appointment-time { color: #dc2626; }
-
-.appointment-name {
-  font-size: 9px;
-  font-weight: bold;
-  color: #23344a;
-  margin-bottom: 5px;
-}
-
-.appointment-treatment {
-  font-size: 8px;
-  color: #4e6078;
-  margin-bottom: 4px;
-}
-
-.appointment-doctor {
-  color: #8492a5;
-  font-size: 7px;
-}
-
-.appointment-status {
-  float: right;
-  font-size: 7px;
-  border-radius: 3px;
-  padding: 4px 6px;
-  text-transform: uppercase;
-  font-weight: bold;
-}
-
-.completed .appointment-status {
-  color: #64748b;
-}
-
-.in-chair .appointment-status {
-  color: #15803d;
-  background: #dcfce7;
-}
-
-.waiting .appointment-status {
-  color: #b45309;
-  background: #fef3c7;
-}
-
-.confirmed .appointment-status {
-  color: #1d4ed8;
-  background: #dbeafe;
-}
-
-.cancelled .appointment-status {
-  color: #dc2626;
-  background: #fee2e2;
-}
-
-.blocked {
-  background: #f8fafc;
-  border: 1px dashed #dbe4ee;
-  border-radius: 7px;
-  padding: 12px;
-  color: #8a9ab0;
-  text-align: center;
-  font-size: 8px;
-  margin-top: 8px;
-}
-
-.empty-message {
-  display: none;
-  text-align: center;
-  padding: 25px 10px;
-  color: #8a9ab0;
-  font-size: 9px;
-}
-
-/* MODAL */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(8, 30, 52, .45);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 15px;
-  z-index: 100;
-}
-
-.modal {
-  background: white;
-  width: 100%;
-  max-width: 420px;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 15px 40px #102c4930;
-}
-
-.modal h3 {
-  color: #203047;
-  font-size: 15px;
-  margin-bottom: 5px;
-}
-
-.modal-desc {
-  color: #8492a6;
-  font-size: 9px;
-  margin-bottom: 16px;
-}
-
-.form-group {
-  margin-bottom: 12px;
-}
-
-.form-group label {
-  display: block;
-  color: #4b5f78;
-  font-size: 9px;
-  margin-bottom: 5px;
-}
-
-.form-group input,
-.form-group select {
-  width: 100%;
-  padding: 9px;
-  border: 1px solid #dce5ef;
-  border-radius: 6px;
-  outline: none;
-  background: white;
-  font-size: 10px;
-}
-
-.form-group input:focus,
-.form-group select:focus {
-  border-color: #008dce;
-}
-
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-top: 16px;
-}
-
-.cancel-btn {
-  border: 1px solid #dce5ef;
-  background: #f7f9fc;
-  color: #52647c;
-  padding: 9px 13px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 9px;
-}
-
-.save-btn {
-  border: none;
-  background: #008dce;
-  color: white;
-  padding: 9px 13px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 9px;
-}
-
-.toast {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  background: #0b2742;
-  color: white;
-  padding: 12px 16px;
-  border-radius: 7px;
-  font-size: 10px;
-  display: none;
-  z-index: 200;
-}
-
-/* RESPONSIVE */
-@media(max-width: 1100px) {
-  .toolbar {
-    flex-wrap: wrap;
-  }
-
-  .agenda-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media(max-width: 750px) {
-  .sidebar {
-    width: 55px;
-  }
-
-  .logo {
-    justify-content: center;
-    padding: 12px 4px;
-  }
-
-  .logo div:not(.logo-icon),
-  .role-box,
-  .menu-item span:not(:first-child),
-  .sidebar-user div:not(.avatar) {
-    display: none;
-  }
-
-  .menu {
-    padding: 5px;
-  }
-
-  .menu-item {
-    justify-content: center;
-    padding: 12px 4px;
-  }
-
-  .sidebar-user {
-    justify-content: center;
-    padding: 7px 3px;
-  }
-
-  .topbar {
-    padding: 10px;
-  }
-
-  .page-title p {
-    display: none;
-  }
-
-  .global-search {
-    width: 120px;
-  }
-
-  .content {
-    padding: 10px;
-  }
-
-  .agenda-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .toolbar {
-    align-items: stretch;
-  }
-
-  .date-control {
-    justify-content: center;
-    width: 100%;
-  }
-
-  .view-options {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .legend {
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .add-btn {
-    width: 100%;
-  }
-
-  .date-top {
-    display: none;
-  }
-}
-
-@media(max-width: 420px) {
-  .top-actions .global-search {
-    width: 90px;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda y Citas - DentalClinic</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='Style.css') }}">
 </head>
-
 <body>
-
 <div class="layout">
 
-  <!-- SIDEBAR -->
   <aside class="sidebar">
-
     <div class="logo">
       <div class="logo-icon">D</div>
       <div>
@@ -693,419 +18,325 @@ body {
       </div>
     </div>
 
-    <div class="role-box">● &nbsp; ROL: ADMINISTRADOR</div>
+    <div class="role-box">● &nbsp; ROL: {{ 'ADMINISTRADOR' if user.rol == 'admin' else ('MÉDICO / ODONTÓLOGO' if user.rol == 'doctor' else 'PACIENTE') }}</div>
 
     <nav class="menu">
-      <div class="menu-item" onclick="cambiarMenu(this)">
-        <span>▦</span><span>Dashboard General</span>
-      </div>
-      <div class="menu-item" onclick="cambiarMenu(this)">
-        <span>♟</span><span>Gestión Pacientes</span>
-      </div>
-      <div class="menu-item" onclick="cambiarMenu(this)">
-        <span>▣</span><span>Gestión Médicos</span>
-      </div>
-      <div class="menu-item active" onclick="cambiarMenu(this)">
-        <span>▤</span><span>Agenda y Citas</span>
-      </div>
-      <div class="menu-item" onclick="cambiarMenu(this)">
-        <span>✦</span><span>Odontograma & Servicios</span>
-      </div>
-      <div class="menu-item" onclick="cambiarMenu(this)">
-        <span>♙</span><span>Perfil & Registro</span>
-      </div>
+      <a class="menu-item" href="{{ url_for('dashboard') }}"><span>▦</span><span>{{ 'Mi Portal' if user.rol == 'paciente' else 'Dashboard General' }}</span></a>
+      {% if user.rol != 'paciente' %}
+      <a class="menu-item" href="{{ url_for('gestion_pacientes') }}"><span>♟</span><span>Gestión Pacientes</span></a>
+      <a class="menu-item" href="{{ url_for('gestion_medicos') }}"><span>▣</span><span>Gestión Médicos</span></a>
+      {% endif %}
+      <a class="menu-item active" href="{{ url_for('citas') }}"><span>▤</span><span>{{ 'Mis Citas & Agendar' if user.rol == 'paciente' else 'Agenda y Citas' }}</span></a>
+      <a class="menu-item" href="{{ url_for('servicios') }}"><span>✦</span><span>{{ 'Mi Odontograma' if user.rol == 'paciente' else 'Odontograma & Servicios' }}</span></a>
+      <a class="menu-item" href="{{ url_for('recetas_pagos') }}"><span>💳</span><span>{{ 'Recetas & Pagos' if user.rol == 'paciente' else 'Recetas & Caja' }}</span></a>
+      <a class="menu-item" href="{{ url_for('perfil') }}"><span>♙</span><span>{{ 'Mi Perfil' if user.rol == 'paciente' else 'Perfil & Registro' }}</span></a>
     </nav>
 
     <div class="sidebar-user">
-      <div class="avatar">T</div>
+      <div class="avatar">{{ user.nombre[0] }}</div>
       <div>
-        <strong>Tony Mendoza</strong>
-        <small>Clínica OdontoCare v2.4</small>
+        <strong>{{ user.nombre }} {{ user.apellidos }}</strong>
+        <small>Clínica OdontoCare</small>
       </div>
     </div>
-
+    <a class="logout-link" href="{{ url_for('logout') }}">Cerrar Sesión</a>
   </aside>
 
-  <!-- MAIN -->
   <main class="main">
-
     <header class="topbar">
       <div class="page-title">
-        <h2>Agenda de Citas</h2>
+        <h2>{{ 'Mis Citas & Agendar' if user.rol == 'paciente' else 'Agenda de Citas' }}</h2>
         <p>Programación en tiempo real por boxes clínicos dentales</p>
       </div>
-
       <div class="top-actions">
-        <input class="global-search" id="searchInput"
-               placeholder="⌕ Buscar paciente, cita o historia clínica...">
-        <div class="date-top">14 Nov 2026 · Hoy</div>
-        <div class="icon-btn" onclick="mostrarAviso('No hay notificaciones nuevas')">♟</div>
-        <div class="avatar-top">DC</div>
+        <input class="global-search" id="searchInput" placeholder="⌕ Buscar paciente, cita o motivo...">
+        <div class="date-top">{{ fecha_sel }}</div>
+        <div class="avatar-top">{{ user.nombre[0] }}{{ user.apellidos[0] }}</div>
       </div>
     </header>
 
     <div class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for cat, msg in messages %}
+            <div class="flash-box {{ 'flash-error' if cat == 'error' else 'flash-success' }}">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
 
-      <!-- BARRA DE FECHA Y VISTAS -->
       <section class="toolbar">
-
-        <div class="date-control">
-          <button class="date-btn" onclick="cambiarDia(-1)">‹</button>
-          <div class="date-display" id="dateDisplay"></div>
-          <button class="date-btn" onclick="cambiarDia(1)">›</button>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <a class="btn btn-light" href="{{ url_for('citas', fecha=fecha_prev, vista=vista) }}">‹</a>
+          <form method="GET" action="{{ url_for('citas') }}" style="display:flex;align-items:center;gap:6px;">
+            <input type="hidden" name="vista" value="{{ vista }}">
+            <input type="date" name="fecha" value="{{ fecha_sel }}" onchange="this.form.submit()" style="padding:6px 10px;border:1px solid #d7eafa;background:#f4faff;color:#007fc1;font-weight:bold;border-radius:6px;font-size:10px;">
+          </form>
+          <a class="btn btn-light" href="{{ url_for('citas', fecha=fecha_next, vista=vista) }}">›</a>
         </div>
 
         <div class="view-options">
-          <button class="view-btn active" data-view="sillon" onclick="cambiarVista(this)">
-            Por Sillón (3)
-          </button>
-          <button class="view-btn" data-view="odontologo" onclick="cambiarVista(this)">
-            Por Odontólogo
-          </button>
-          <button class="view-btn" data-view="semana" onclick="cambiarVista(this)">
-            Semana Completa
-          </button>
+          <a class="view-btn {{ 'active' if vista == 'sillon' else '' }}" href="{{ url_for('citas', fecha=fecha_sel, vista='sillon') }}">Por Sillón ({{ sillones|length }})</a>
+          <a class="view-btn {{ 'active' if vista == 'odontologo' else '' }}" href="{{ url_for('citas', fecha=fecha_sel, vista='odontologo') }}">Por Odontólogo</a>
+          <a class="view-btn {{ 'active' if vista == 'lista' else '' }}" href="{{ url_for('citas', fecha=fecha_sel, vista='lista') }}">Lista Completa</a>
         </div>
 
-        <div class="legend">
-          <span><b class="dot green">●</b> En Sillón</span>
-          <span><b class="dot orange">●</b> En Espera</span>
-          <span><b class="dot blue">●</b> Confirmada</span>
+        <div style="display:flex;gap:10px;align-items:center;font-size:9px;color:#5d6f86;">
+          <span><b class="green">●</b> En Sillón</span>
+          <span><b class="orange-text">●</b> En Espera</span>
+          <span><b class="blue">●</b> Confirmada</span>
         </div>
 
-        <button class="add-btn" onclick="abrirModal()">+ Agendar Cita</button>
-
+        <button type="button" class="add-btn" onclick="document.getElementById('modalAgendar').classList.add('open')">+ Agendar Cita</button>
       </section>
 
-      <!-- AGENDA -->
-      <section class="agenda-grid" id="agendaGrid">
-
-        <!-- BOX 1 -->
-        <article class="chair" data-chair="Box 01" data-doctor="Dra. Elena Ríos">
-          <header class="chair-header">
-            <div class="chair-title">Sillón Box 01 · Odontología General</div>
-            <div class="chair-subtitle">Dra. Elena Ríos · 14 citas programadas</div>
-          </header>
-
-          <div class="chair-body">
-
-            <div class="appointment completed" data-doctor="Dra. Elena Ríos">
-              <span class="appointment-status">Finalizada</span>
-              <div class="appointment-time">08:30 – 09:00 AM</div>
-              <div class="appointment-name">Lucía Paredes Vargas (8a)</div>
-              <div class="appointment-treatment">Sellante de fosas molares #16, 26</div>
-              <div class="appointment-doctor">Exp: #OD-4092 · Dra. Elena Ríos</div>
-            </div>
-
-            <div class="appointment in-chair" data-doctor="Dra. Elena Ríos">
-              <span class="appointment-status">En Sillón</span>
-              <div class="appointment-time">09:00 – 10:00 AM · AHORA</div>
-              <div class="appointment-name">Karen Hernández Mendoza</div>
-              <div class="appointment-treatment">Profilaxis Ultrasónica & Fluorización</div>
-              <div class="appointment-doctor">Exp: #OD-4092 · Dra. Elena Ríos</div>
-            </div>
-
-            <div class="appointment confirmed" data-doctor="Dra. Elena Ríos">
-              <span class="appointment-status">Confirmada</span>
-              <div class="appointment-time">10:15 – 11:00 AM</div>
-              <div class="appointment-name">Mariana Martínez</div>
-              <div class="appointment-treatment">Obturación Resina Oclusal #24</div>
-              <div class="appointment-doctor">Exp: #OD-3901 · Dra. Elena Ríos</div>
-            </div>
-
-            <div class="blocked">11:15 – 11:45 AM · Intervalo de Esterilización</div>
-
-          </div>
-        </article>
-
-        <!-- BOX 2 -->
-        <article class="chair" data-chair="Box 02" data-doctor="Dr. Alejandro Morales">
-          <header class="chair-header">
-            <div class="chair-title">Sillón Box 02 · Clínica de Ortodoncia</div>
-            <div class="chair-subtitle">Dr. Alejandro Morales · 12 citas programadas</div>
-          </header>
-
-          <div class="chair-body">
-
-            <div class="appointment waiting" data-doctor="Dr. Alejandro Morales">
-              <span class="appointment-status">En Espera</span>
-              <div class="appointment-time">09:30 – 10:15 AM</div>
-              <div class="appointment-name">Koala Hernández Castro</div>
-              <div class="appointment-treatment">Ajuste de Arcos & Ligaduras Elásticas</div>
-              <div class="appointment-doctor">Exp: #OD-3811 · Dr. Alejandro Morales</div>
-            </div>
-
-            <div class="appointment confirmed" data-doctor="Dr. Alejandro Morales">
-              <span class="appointment-status">Confirmada</span>
-              <div class="appointment-time">10:30 – 11:15 AM</div>
-              <div class="appointment-name">Alejandra Briones Patiño</div>
-              <div class="appointment-treatment">Entrega Alineadores Set #05</div>
-              <div class="appointment-doctor">Exp: #OD-4109 · Dr. Alejandro Morales</div>
-            </div>
-
-            <div class="appointment confirmed" data-doctor="Dr. Alejandro Morales">
-              <span class="appointment-status">Confirmada</span>
-              <div class="appointment-time">11:30 – 12:15 PM</div>
-              <div class="appointment-name">Hola Krayola</div>
-              <div class="appointment-treatment">Retiro Brackets & Toma Modelos</div>
-              <div class="appointment-doctor">Exp: #OD-2994 · Dr. Alejandro Morales</div>
-            </div>
-
-          </div>
-        </article>
-
-        <!-- BOX 3 -->
-        <article class="chair" data-chair="Box 03" data-doctor="Dr. Ricardo Salinas">
-          <header class="chair-header">
-            <div class="chair-title">Sillón Box 03 · Cirugía & Endodoncia</div>
-            <div class="chair-subtitle">Dr. Ricardo Salinas · 8 citas programadas</div>
-          </header>
-
-          <div class="chair-body">
-
-            <div class="appointment waiting" data-doctor="Dr. Ricardo Salinas">
-              <span class="appointment-status">En Espera</span>
-              <div class="appointment-time">10:15 – 11:30 AM (75 min)</div>
-              <div class="appointment-name">Revenant Jill</div>
-              <div class="appointment-treatment">Instrumentación Rotatoria Molar #46</div>
-              <div class="appointment-doctor">Exp: #OD-4209 · Dr. Ricardo Salinas</div>
-            </div>
-
-            <div class="appointment confirmed" data-doctor="Dr. Ricardo Salinas">
-              <span class="appointment-status">Confirmada</span>
-              <div class="appointment-time">12:00 – 01:15 PM (75 min)</div>
-              <div class="appointment-name">Camila Navarro</div>
-              <div class="appointment-treatment">Exodoncia Simple Tercer Molar #38</div>
-              <div class="appointment-doctor">Exp: #OD-3720 · Dra. Claudia Benítez</div>
-            </div>
-
-            <div class="appointment cancelled" data-doctor="Dr. Ricardo Salinas">
-              <span class="appointment-status">Cancelada</span>
-              <div class="appointment-time">02:00 – 02:45 PM</div>
-              <div class="appointment-name">Horario Liberado</div>
-              <div class="appointment-treatment">Disponible para paciente en lista de espera</div>
-              <div class="appointment-doctor">Espacio disponible</div>
-            </div>
-
-          </div>
-        </article>
-
+      {% if vista == 'lista' %}
+      <section class="panel">
+        <h3 class="panel-title">Listado de Citas ({{ 'Todas las registradas' if user.rol != 'paciente' else 'Mis Citas' }})</h3>
+        <p class="panel-subtitle">Haz clic en Editar para cambiar fecha, sillón, odontólogo o estado</p>
+        <div class="table-wrap">
+          <table id="tablaLista">
+            <thead>
+              <tr>
+                <th>FECHA / HORA</th>
+                <th>PACIENTE</th>
+                <th>MOTIVO</th>
+                <th>ODONTÓLOGO</th>
+                <th>SILLÓN</th>
+                <th>ESTADO</th>
+                <th>ACCIONES</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for c in citas_todas %}
+              <tr>
+                <td class="time">{{ c.fecha }} · {{ c.hora_inicio }}</td>
+                <td>
+                  <strong>{{ c.paciente_nombre }} {{ c.paciente_apellidos }}</strong>
+                  <small>Exp: {{ c.expediente }}</small>
+                </td>
+                <td>{{ c.motivo }}</td>
+                <td>{{ c.medico_nombre }} {{ c.medico_apellidos }}</td>
+                <td>{{ c.sillon_nombre }}</td>
+                <td>
+                  <span class="state {{ 'in' if c.estado == 'En Sillón' else ('waiting' if c.estado == 'En Espera' else ('cancelled' if c.estado == 'Cancelada' else 'confirmed')) }}">{{ c.estado }}</span>
+                </td>
+                <td>
+                  <div style="display:flex;gap:5px;">
+                    <button type="button" class="record-btn" onclick='abrirEditarCita({{ c|tojson }})'>Editar</button>
+                    <form method="POST" action="{{ url_for('eliminar_cita', cita_id=c.id) }}" onsubmit="return confirm('¿Eliminar esta cita?');">
+                      <button type="submit" class="record-btn" style="color:#dc2626;">Eliminar</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+              {% else %}
+              <tr><td colspan="7" style="text-align:center;padding:24px;color:#8291a5;">No hay citas registradas.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
       </section>
-
+      {% elif vista == 'odontologo' %}
+      <section class="agenda-grid">
+        {% for m in medicos %}
+        <article class="chair">
+          <header class="chair-header">
+            <div class="chair-title">{{ m.nombre }} {{ m.apellidos }}</div>
+            <div class="chair-subtitle">{{ m.especialidad }} · {{ m.turno }}</div>
+          </header>
+          <div class="chair-body">
+            {% set citas_med = citas_dia | selectattr('medico_id', 'equalto', m.id) | list %}
+            {% for c in citas_med %}
+            <div class="appointment {{ 'in-chair' if c.estado == 'En Sillón' else ('waiting' if c.estado == 'En Espera' else ('completed' if c.estado == 'Finalizada' else ('cancelled' if c.estado == 'Cancelada' else 'confirmed'))) }}" onclick='abrirEditarCita({{ c|tojson }})'>
+              <span class="appointment-status">{{ c.estado }}</span>
+              <div class="appointment-time">{{ c.hora_inicio }} – {{ c.hora_fin }}</div>
+              <div class="appointment-name">{{ c.paciente_nombre }} {{ c.paciente_apellidos }}</div>
+              <div class="appointment-treatment">{{ c.motivo }}</div>
+              <div class="appointment-doctor">Exp: {{ c.expediente }} · {{ c.sillon_nombre }}</div>
+            </div>
+            {% else %}
+            <div class="blocked">Sin citas asignadas para {{ fecha_sel }}</div>
+            {% endfor %}
+          </div>
+        </article>
+        {% endfor %}
+      </section>
+      {% else %}
+      <section class="agenda-grid">
+        {% for s in sillones %}
+        <article class="chair">
+          <header class="chair-header">
+            <div class="chair-title">{{ s.nombre }} · {{ s.area }}</div>
+            <div class="chair-subtitle">Estado actual: {{ s.estado }}</div>
+          </header>
+          <div class="chair-body">
+            {% set citas_box = citas_dia | selectattr('sillon_id', 'equalto', s.id) | list %}
+            {% for c in citas_box %}
+            <div class="appointment {{ 'in-chair' if c.estado == 'En Sillón' else ('waiting' if c.estado == 'En Espera' else ('completed' if c.estado == 'Finalizada' else ('cancelled' if c.estado == 'Cancelada' else 'confirmed'))) }}" onclick='abrirEditarCita({{ c|tojson }})'>
+              <span class="appointment-status">{{ c.estado }}</span>
+              <div class="appointment-time">{{ c.hora_inicio }} – {{ c.hora_fin }}</div>
+              <div class="appointment-name">{{ c.paciente_nombre }} {{ c.paciente_apellidos }}</div>
+              <div class="appointment-treatment">{{ c.motivo }}</div>
+              <div class="appointment-doctor">Exp: {{ c.expediente }} · {{ c.medico_nombre }} {{ c.medico_apellidos }}</div>
+            </div>
+            {% else %}
+            <div class="blocked">Sin citas en este sillón para {{ fecha_sel }}</div>
+            {% endfor %}
+          </div>
+        </article>
+        {% endfor %}
+      </section>
+      {% endif %}
     </div>
   </main>
-
 </div>
 
-<!-- MODAL AGENDAR -->
-<div class="modal-overlay" id="modalOverlay">
+<!-- MODAL AGENDAR CITA -->
+<div class="modal-overlay" id="modalAgendar">
   <div class="modal">
     <h3>Agendar nueva cita</h3>
-    <p class="modal-desc">Ingresa los datos para registrar una cita de demostración.</p>
-
-    <form id="appointmentForm">
-
+    <p style="color:#8492a6;font-size:10px;margin-bottom:14px;">Registra la cita directamente en la base de datos de DentalClinic.</p>
+    <form method="POST" action="{{ url_for('crear_cita') }}">
+      {% if user.rol != 'paciente' %}
       <div class="form-group">
-        <label>Nombre del paciente</label>
-        <input id="patientName" required placeholder="Nombre completo">
+        <label>Paciente *</label>
+        <select name="paciente_id" required>
+          {% for p in pacientes %}
+            <option value="{{ p.id }}">{{ p.expediente }} · {{ p.nombre }} {{ p.apellidos }}</option>
+          {% endfor %}
+        </select>
       </div>
+      {% else %}
+        <input type="hidden" name="paciente_id" value="{{ paciente_actual_id }}">
+      {% endif %}
 
       <div class="form-group">
-        <label>Tratamiento o motivo</label>
-        <input id="treatment" required placeholder="Ej. Limpieza dental">
+        <label>Tratamiento o motivo *</label>
+        <input name="motivo" required placeholder="Ej. Limpieza dental / Control ortodoncia">
       </div>
 
       <div class="form-row">
         <div class="form-group">
-          <label>Hora</label>
-          <input id="appointmentTime" type="time" required>
+          <label>Fecha *</label>
+          <input name="fecha" type="date" value="{{ fecha_sel }}" required>
         </div>
-
         <div class="form-group">
-          <label>Sillón</label>
-          <select id="chairSelect">
-            <option value="Box 01">Box 01</option>
-            <option value="Box 02">Box 02</option>
-            <option value="Box 03">Box 03</option>
+          <label>Hora *</label>
+          <input name="hora_inicio" type="time" value="10:00" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Odontólogo *</label>
+          <select name="medico_id" required>
+            {% for m in medicos %}
+              <option value="{{ m.id }}">{{ m.nombre }} {{ m.apellidos }} ({{ m.especialidad }})</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Sillón *</label>
+          <select name="sillon_id" required>
+            {% for s in sillones %}
+              <option value="{{ s.id }}">{{ s.nombre }}</option>
+            {% endfor %}
           </select>
         </div>
       </div>
 
-      <div class="form-group">
-        <label>Odontólogo</label>
-        <select id="doctorSelect">
-          <option>Dra. Elena Ríos</option>
-          <option>Dr. Alejandro Morales</option>
-          <option>Dr. Ricardo Salinas</option>
-          <option>Dra. Claudia Benítez</option>
-        </select>
-      </div>
-
       <div class="modal-actions">
-        <button type="button" class="cancel-btn" onclick="cerrarModal()">Cancelar</button>
-        <button type="submit" class="save-btn">Guardar Cita</button>
+        <button type="button" class="btn btn-light" onclick="document.getElementById('modalAgendar').classList.remove('open')">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Guardar Cita</button>
       </div>
-
     </form>
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<!-- MODAL EDITAR CITA -->
+<div class="modal-overlay" id="modalEditarCita">
+  <div class="modal">
+    <h3>Gestionar Cita</h3>
+    <p id="editCitaPaciente" style="color:#008dce;font-size:10px;font-weight:bold;margin-bottom:12px;"></p>
+    <form method="POST" id="formEditarCita">
+      <div class="form-group">
+        <label>Tratamiento o motivo *</label>
+        <input name="motivo" id="editMotivo" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Fecha *</label>
+          <input name="fecha" id="editFecha" type="date" required>
+        </div>
+        <div class="form-group">
+          <label>Hora inicio *</label>
+          <input name="hora_inicio" id="editHora" type="time" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Odontólogo *</label>
+          <select name="medico_id" id="editMedico" required>
+            {% for m in medicos %}
+              <option value="{{ m.id }}">{{ m.nombre }} {{ m.apellidos }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Sillón *</label>
+          <select name="sillon_id" id="editSillon" required>
+            {% for s in sillones %}
+              <option value="{{ s.id }}">{{ s.nombre }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Estado de la cita</label>
+        <select name="estado" id="editEstado">
+          {% for st in ['Confirmada', 'En Espera', 'En Sillón', 'Finalizada', 'Cancelada'] %}
+            <option value="{{ st }}">{{ st }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="modal-actions" style="justify-content:space-between;">
+        <button type="button" class="btn btn-danger" onclick="eliminarCitaActual()">Eliminar Cita</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-light" onclick="document.getElementById('modalEditarCita').classList.remove('open')">Cerrar</button>
+          <button type="submit" class="btn btn-primary">Actualizar Cita</button>
+        </div>
+      </div>
+    </form>
+    <form method="POST" id="formEliminarCita" style="display:none;"></form>
+  </div>
+</div>
 
 <script>
-  // FECHA DE DEMOSTRACIÓN
-  let fechaAgenda = new Date(2026, 10, 14);
-  let vistaActual = "sillon";
-
-  const dateDisplay = document.getElementById("dateDisplay");
-
-  function actualizarFecha() {
-    dateDisplay.textContent = fechaAgenda.toLocaleDateString("es-MX", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric"
+  document.getElementById("searchInput").addEventListener("input", function() {
+    const q = this.value.toLowerCase();
+    document.querySelectorAll(".appointment, #tablaLista tbody tr").forEach(el => {
+      el.style.display = el.textContent.toLowerCase().includes(q) ? "" : "none";
     });
-  }
-
-  function cambiarDia(dias) {
-    fechaAgenda.setDate(fechaAgenda.getDate() + dias);
-    actualizarFecha();
-    mostrarAviso("Agenda actualizada al " + dateDisplay.textContent);
-  }
-
-  actualizarFecha();
-
-  // MENÚ LATERAL
-  function cambiarMenu(elemento) {
-    document.querySelectorAll(".menu-item").forEach(item => {
-      item.classList.remove("active");
-    });
-    elemento.classList.add("active");
-  }
-
-  // VISTAS
-  function cambiarVista(boton) {
-    document.querySelectorAll(".view-btn").forEach(btn => {
-      btn.classList.remove("active");
-    });
-
-    boton.classList.add("active");
-    vistaActual = boton.dataset.view;
-
-    if (vistaActual === "sillon") {
-      mostrarAviso("Vista organizada por sillones clínicos");
-    } else if (vistaActual === "odontologo") {
-      mostrarAviso("Vista por odontólogo: consulta los nombres en las tarjetas");
-    } else {
-      mostrarAviso("Vista semanal de demostración");
-    }
-  }
-
-  // BUSCADOR
-  document.getElementById("searchInput").addEventListener("input", filtrarAgenda);
-
-  function filtrarAgenda() {
-    const texto = document.getElementById("searchInput").value.toLowerCase();
-    let total = 0;
-
-    document.querySelectorAll(".chair").forEach(chair => {
-      let citasVisibles = 0;
-
-      chair.querySelectorAll(".appointment").forEach(cita => {
-        const coincide = cita.textContent.toLowerCase().includes(texto);
-        cita.style.display = coincide ? "" : "none";
-
-        if (coincide) citasVisibles++;
-      });
-
-      chair.style.display = citasVisibles > 0 ? "" : "none";
-      total += citasVisibles;
-    });
-
-    if (total === 0 && texto !== "") {
-      mostrarAviso("No se encontraron citas con esa búsqueda");
-    }
-  }
-
-  // MODAL
-  function abrirModal() {
-    document.getElementById("modalOverlay").style.display = "flex";
-  }
-
-  function cerrarModal() {
-    document.getElementById("modalOverlay").style.display = "none";
-    document.getElementById("appointmentForm").reset();
-  }
-
-  // GUARDAR CITA DE DEMOSTRACIÓN
-  document.getElementById("appointmentForm").addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const nombre = document.getElementById("patientName").value.trim();
-    const tratamiento = document.getElementById("treatment").value.trim();
-    const hora = document.getElementById("appointmentTime").value;
-    const box = document.getElementById("chairSelect").value;
-    const doctor = document.getElementById("doctorSelect").value;
-
-    if (!nombre || !tratamiento || !hora) return;
-
-    const chair = [...document.querySelectorAll(".chair")]
-      .find(item => item.dataset.chair === box);
-
-    const body = chair.querySelector(".chair-body");
-
-    const cita = document.createElement("div");
-    cita.className = "appointment confirmed";
-    cita.dataset.doctor = doctor;
-
-    const horaTexto = convertirHora(hora);
-
-    cita.innerHTML = `
-      <span class="appointment-status">Confirmada</span>
-      <div class="appointment-time">${horaTexto}</div>
-      <div class="appointment-name"></div>
-      <div class="appointment-treatment"></div>
-      <div class="appointment-doctor"></div>
-    `;
-
-    cita.querySelector(".appointment-name").textContent = nombre;
-    cita.querySelector(".appointment-treatment").textContent = tratamiento;
-    cita.querySelector(".appointment-doctor").textContent = doctor;
-
-    body.appendChild(cita);
-
-    cerrarModal();
-    filtrarAgenda();
-    mostrarAviso("Cita agregada correctamente (demo)");
   });
 
-  function convertirHora(hora) {
-    const [h, m] = hora.split(":").map(Number);
-    const ampm = h >= 12 ? "PM" : "AM";
-    const hora12 = h % 12 || 12;
-    return `${hora12}:${String(m).padStart(2, "0")} ${ampm}`;
+  function abrirEditarCita(c) {
+    document.getElementById("editCitaPaciente").textContent = (c.paciente_nombre || "") + " " + (c.paciente_apellidos || "") + " (" + (c.expediente || "") + ")";
+    document.getElementById("formEditarCita").action = "/citas/editar/" + c.id;
+    document.getElementById("formEliminarCita").action = "/citas/eliminar/" + c.id;
+    document.getElementById("editMotivo").value = c.motivo || "";
+    document.getElementById("editFecha").value = c.fecha || "";
+    document.getElementById("editHora").value = c.hora_inicio || "09:00";
+    document.getElementById("editMedico").value = c.medico_id || "";
+    document.getElementById("editSillon").value = c.sillon_id || "";
+    document.getElementById("editEstado").value = c.estado || "Confirmada";
+    document.getElementById("modalEditarCita").classList.add("open");
   }
 
-  // AVISOS
-  let toastTimer;
-
-  function mostrarAviso(mensaje) {
-    const toast = document.getElementById("toast");
-    toast.textContent = mensaje;
-    toast.style.display = "block";
-
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toast.style.display = "none";
-    }, 2500);
+  function eliminarCitaActual() {
+    if (confirm("¿Seguro que deseas eliminar esta cita?")) {
+      document.getElementById("formEliminarCita").submit();
+    }
   }
-
-  // CERRAR MODAL SI SE HACE CLIC AFUERA
-  document.getElementById("modalOverlay").addEventListener("click", function(event) {
-    if (event.target === this) cerrarModal();
-  });
 </script>
-
 </body>
 </html>

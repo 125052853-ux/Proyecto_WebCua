@@ -1,676 +1,19 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard Administrator - Dental Clinic</title>
-
-<style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-body {
-  background: #f5f8fc;
-  color: #24334a;
-  font-size: 12px;
-}
-
-.layout {
-  display: flex;
-  min-height: 100vh;
-}
-
-/* SIDEBAR */
-.sidebar {
-  width: 168px;
-  background: #0c2742;
-  color: #c5d3e5;
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-}
-
-.logo {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  padding: 20px 14px;
-  border-bottom: 1px solid #1c3855;
-}
-
-.logo-icon {
-  background: #0096d6;
-  color: white;
-  border-radius: 9px;
-  width: 24px;
-  height: 24px;
-  display: grid;
-  place-items: center;
-  font-weight: bold;
-}
-
-.logo h3 {
-  color: white;
-  font-size: 12px;
-}
-
-.logo small {
-  font-size: 8px;
-  color: #8ea8c3;
-}
-
-.role-box {
-  margin: 12px 15px;
-  padding: 8px;
-  background: #153553;
-  border-radius: 6px;
-  font-size: 8px;
-}
-
-.menu {
-  padding: 4px 9px;
-}
-
-.menu-item {
-  display: flex;
-  gap: 8px;
-  padding: 11px 9px;
-  margin-bottom: 4px;
-  border-radius: 6px;
-  cursor: pointer;
-  color: #8fa5bf;
-  font-size: 10px;
-  transition: .2s;
-}
-
-.menu-item:hover {
-  background: #163b5e;
-  color: white;
-}
-
-.menu-item.active {
-  background: #078dce;
-  color: white;
-}
-
-.menu-item .icon {
-  width: 13px;
-  text-align: center;
-}
-
-.sidebar-user {
-  margin: auto 9px 12px;
-  padding: 11px;
-  border-radius: 8px;
-  background: #143454;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.avatar {
-  background: #078dce;
-  color: white;
-  width: 25px;
-  height: 25px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-}
-
-.sidebar-user strong {
-  font-size: 9px;
-  color: white;
-}
-
-.sidebar-user small {
-  display: block;
-  font-size: 8px;
-  color: #8ea8c3;
-  margin-top: 3px;
-}
-
-/* MAIN */
-.main {
-  flex: 1;
-  min-width: 0;
-}
-
-.topbar {
-  height: 50px;
-  background: white;
-  border-bottom: 1px solid #e4eaf2;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 20px;
-  gap: 12px;
-}
-
-.page-title h2 {
-  font-size: 14px;
-  color: #17253b;
-}
-
-.page-title p {
-  font-size: 9px;
-  color: #8391a6;
-  margin-top: 3px;
-}
-
-.top-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.search {
-  width: 205px;
-  border: 1px solid #e1e8f1;
-  border-radius: 6px;
-  padding: 8px;
-  font-size: 9px;
-  outline: none;
-}
-
-.search:focus {
-  border-color: #008bc9;
-}
-
-.date {
-  border: 1px solid #cce5ff;
-  color: #0085c5;
-  background: #f1f8ff;
-  padding: 7px 10px;
-  border-radius: 5px;
-  font-size: 8px;
-}
-
-.top-icon {
-  background: #eff4f9;
-  padding: 8px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.avatar-top {
-  background: #008dcb;
-  color: white;
-  padding: 8px;
-  border-radius: 6px;
-  font-size: 9px;
-}
-
-/* CONTENT */
-.content {
-  padding: 16px 20px 22px;
-}
-
-.welcome {
-  background: #0c2946;
-  color: white;
-  border-radius: 10px;
-  padding: 13px 15px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.welcome h3 {
-  font-size: 11px;
-  margin-bottom: 4px;
-}
-
-.welcome p {
-  color: #a9bdd2;
-  font-size: 9px;
-}
-
-.welcome-actions {
-  display: flex;
-  gap: 7px;
-}
-
-.btn {
-  border: none;
-  border-radius: 5px;
-  padding: 8px 11px;
-  cursor: pointer;
-  font-size: 9px;
-}
-
-.btn-primary {
-  background: #008dce;
-  color: white;
-}
-
-.btn-secondary {
-  background: #173b5e;
-  color: white;
-  border: 1px solid #285078;
-}
-
-.btn:hover {
-  opacity: .85;
-}
-
-/* STATS */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.stat-card {
-  background: white;
-  border: 1px solid #e5ebf3;
-  border-radius: 9px;
-  padding: 13px;
-  min-height: 76px;
-}
-
-.stat-top {
-  display: flex;
-  gap: 9px;
-  align-items: center;
-}
-
-.stat-icon {
-  width: 25px;
-  height: 25px;
-  background: #f0f7ff;
-  border-radius: 6px;
-  display: grid;
-  place-items: center;
-  color: #008ed0;
-  font-size: 14px;
-}
-
-.stat-card h4 {
-  font-size: 8px;
-  color: #65758d;
-  font-weight: normal;
-  text-transform: uppercase;
-}
-
-.stat-number {
-  font-size: 16px;
-  font-weight: bold;
-  color: #17263b;
-  margin-top: 2px;
-}
-
-.stat-footer {
-  margin-top: 10px;
-  border-top: 1px solid #f0f3f7;
-  padding-top: 8px;
-  color: #8291a5;
-  font-size: 8px;
-}
-
-.green {
-  color: #00a66a;
-}
-
-.blue {
-  color: #008dce;
-}
-
-.purple {
-  color: #864cff;
-}
-
-/* MIDDLE PANELS */
-.middle {
-  display: grid;
-  grid-template-columns: 1.25fr .9fr;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.panel {
-  background: white;
-  border: 1px solid #e4ebf3;
-  border-radius: 9px;
-  padding: 14px;
-}
-
-.panel-title {
-  font-size: 10px;
-  color: #24334a;
-  margin-bottom: 4px;
-}
-
-.panel-subtitle {
-  font-size: 8px;
-  color: #8291a5;
-  margin-bottom: 14px;
-}
-
-/* SPECIALTY BARS */
-.specialty {
-  margin-bottom: 11px;
-}
-
-.specialty-info {
-  display: flex;
-  justify-content: space-between;
-  font-size: 8px;
-  font-weight: bold;
-  margin-bottom: 5px;
-}
-
-.bar {
-  width: 100%;
-  height: 6px;
-  background: #edf2f8;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.bar-fill {
-  height: 100%;
-  border-radius: 10px;
-}
-
-.fill-blue {
-  background: #008dce;
-}
-
-.fill-green {
-  background: #00a88b;
-}
-
-.fill-orange {
-  background: #f4a000;
-}
-
-/* CHAIRS */
-.chair {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr auto;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid #d8f2e2;
-  background: #f3fcf6;
-  border-radius: 7px;
-  padding: 10px;
-  margin-bottom: 7px;
-  font-size: 8px;
-}
-
-.chair.waiting {
-  background: #fff9e9;
-  border-color: #ffedb4;
-}
-
-.chair.available {
-  background: #f0f8ff;
-  border-color: #cce9ff;
-}
-
-.chair-name {
-  font-weight: bold;
-}
-
-.chair-doctor {
-  color: #64748b;
-}
-
-.status {
-  font-weight: bold;
-  font-size: 8px;
-}
-
-.status.occupied {
-  color: #00a65e;
-}
-
-.status.wait {
-  color: #d79400;
-}
-
-.status.free {
-  color: #008bc9;
-}
-
-/* APPOINTMENTS TABLE */
-.appointments {
-  background: white;
-  border: 1px solid #e4ebf3;
-  border-radius: 9px;
-  padding: 14px;
-}
-
-.table-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.table-heading h3 {
-  font-size: 10px;
-  color: #24334a;
-}
-
-.table-heading p {
-  font-size: 8px;
-  color: #8391a5;
-  margin-top: 4px;
-}
-
-.filters {
-  display: flex;
-  background: #f1f5fa;
-  padding: 3px;
-  border-radius: 5px;
-  gap: 2px;
-}
-
-.filter {
-  border: none;
-  background: transparent;
-  color: #728198;
-  padding: 6px 8px;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 8px;
-}
-
-.filter.active {
-  background: white;
-  color: #008dce;
-}
-
-.table-wrap {
-  overflow-x: auto;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 650px;
-}
-
-thead {
-  background: #f7f9fc;
-}
-
-th {
-  text-align: left;
-  padding: 9px;
-  font-size: 7px;
-  color: #61718a;
-  font-weight: bold;
-}
-
-td {
-  border-bottom: 1px solid #f0f3f7;
-  padding: 10px 9px;
-  font-size: 8px;
-  color: #465771;
-}
-
-td strong {
-  display: block;
-  color: #1b2b43;
-  margin-bottom: 3px;
-}
-
-td small {
-  color: #8795a9;
-  font-size: 7px;
-}
-
-.time {
-  color: #008dce;
-  font-weight: bold;
-}
-
-.state {
-  display: inline-block;
-  padding: 5px 9px;
-  border-radius: 4px;
-  font-size: 7px;
-  font-weight: bold;
-}
-
-.state.in {
-  background: #dcfce9;
-  color: #008c4a;
-}
-
-.state.waiting {
-  background: #fff2c6;
-  color: #b78400;
-}
-
-.state.confirmed {
-  background: #e0f2ff;
-  color: #007bc0;
-}
-
-.empty {
-  text-align: center;
-  padding: 20px;
-  color: #8291a5;
-}
-
-@media(max-width: 1000px) {
-  .stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .middle {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media(max-width: 700px) {
-  .sidebar {
-    width: 55px;
-  }
-
-  .logo {
-    justify-content: center;
-    padding: 12px 5px;
-  }
-
-  .logo h3,
-  .logo small,
-  .role-box,
-  .menu-item span:not(.icon),
-  .sidebar-user div:not(.avatar) {
-    display: none;
-  }
-
-  .menu {
-    padding: 5px;
-  }
-
-  .menu-item {
-    justify-content: center;
-    padding: 12px 5px;
-  }
-
-  .sidebar-user {
-    justify-content: center;
-    padding: 8px 3px;
-  }
-
-  .topbar {
-    padding: 0 10px;
-  }
-
-  .page-title p {
-    display: none;
-  }
-
-  .search {
-    width: 125px;
-  }
-
-  .content {
-    padding: 10px;
-  }
-
-  .welcome {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .welcome-actions {
-    width: 100%;
-  }
-
-  .welcome-actions button {
-    flex: 1;
-  }
-
-  .table-heading {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .filters {
-    width: 100%;
-    justify-content: space-between;
-  }
-}
-
-@media(max-width: 420px) {
-  .stats {
-    grid-template-columns: 1fr;
-  }
-
-  .date {
-    display: none;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Administrador - DentalClinic</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='Style.css') }}">
 </head>
-
 <body>
-
 <div class="layout">
 
-  <!-- SIDEBAR -->
   <aside class="sidebar">
-
     <div class="logo">
       <div class="logo-icon">D</div>
       <div>
-        <h3>DentalClinic</h3>
+        <strong>DentalClinic</strong>
         <small>GESTIÓN ODONTOLÓGICA</small>
       </div>
     </div>
@@ -678,110 +21,79 @@ td small {
     <div class="role-box">● &nbsp; ROL: ADMINISTRADOR</div>
 
     <nav class="menu">
-      <div class="menu-item active" onclick="cambiarMenu(this)">
-        <span class="icon">▦</span>
-        <span>Dashboard General</span>
-      </div>
-
-      <div class="menu-item" onclick="cambiarMenu(this)">
-        <span class="icon">♟</span>
-        <span>Gestión Pacientes</span>
-      </div>
-
-      <div class="menu-item" onclick="cambiarMenu(this)">
-        <span class="icon">▣</span>
-        <span>Gestión Médicos</span>
-      </div>
-
-      <div class="menu-item" onclick="cambiarMenu(this)">
-        <span class="icon">▤</span>
-        <span>Agenda y Citas</span>
-      </div>
-
-      <div class="menu-item" onclick="cambiarMenu(this)">
-        <span class="icon">✦</span>
-        <span>Odontograma & Servicios</span>
-      </div>
-
-      <div class="menu-item" onclick="cambiarMenu(this)">
-        <span class="icon">♙</span>
-        <span>Perfil & Registro</span>
-      </div>
+      <a class="menu-item active" href="{{ url_for('dashboard') }}"><span>▦</span><span>Dashboard General</span></a>
+      <a class="menu-item" href="{{ url_for('gestion_pacientes') }}"><span>♟</span><span>Gestión Pacientes</span></a>
+      <a class="menu-item" href="{{ url_for('gestion_medicos') }}"><span>▣</span><span>Gestión Médicos</span></a>
+      <a class="menu-item" href="{{ url_for('citas') }}"><span>▤</span><span>Agenda y Citas</span></a>
+      <a class="menu-item" href="{{ url_for('servicios') }}"><span>✦</span><span>Odontograma & Servicios</span></a>
+      <a class="menu-item" href="{{ url_for('recetas_pagos') }}"><span>💳</span><span>Recetas & Caja</span></a>
+      <a class="menu-item" href="{{ url_for('perfil') }}"><span>♙</span><span>Perfil & Registro</span></a>
     </nav>
 
     <div class="sidebar-user">
-      <div class="avatar">L</div>
+      <div class="avatar">{{ user.nombre[0] }}</div>
       <div>
-        <strong>Lic. Carlos Mendoza</strong>
-        <small>Clínica OdontoCare v2.4</small>
+        <strong>{{ user.nombre }} {{ user.apellidos }}</strong>
+        <small>Clínica OdontoCare</small>
       </div>
     </div>
-
+    <a class="logout-link" href="{{ url_for('logout') }}">Cerrar Sesión</a>
   </aside>
 
-  <!-- MAIN -->
   <main class="main">
-
     <header class="topbar">
-
       <div class="page-title">
-        <h2>Dashboard Administrator</h2>
+        <h2>Dashboard Administrador</h2>
         <p>Visión integral del rendimiento de la clínica y flujo de pacientes</p>
       </div>
-
       <div class="top-actions">
-        <input
-          type="text"
-          class="search"
-          id="buscador"
-          placeholder="⌕  Buscar paciente, cita o historia clínica..."
-        >
-
-        <div class="date">14 Nov 2026 · Hoy</div>
-        <div class="top-icon" onclick="alert('Notificaciones')">♟</div>
-        <div class="avatar-top">DC</div>
+        <input type="text" class="search" id="buscador" placeholder="⌕ Buscar paciente, cita o motivo...">
+        <div class="date">{{ today }} · Hoy</div>
+        <div class="avatar-top">{{ user.nombre[0] }}{{ user.apellidos[0] }}</div>
       </div>
-
     </header>
 
     <div class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for cat, msg in messages %}
+            <div class="flash-box {{ 'flash-error' if cat == 'error' else 'flash-success' }}">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
 
-      <!-- WELCOME -->
       <section class="welcome">
         <div>
-          <h3>Bienvenido de nuevo, Administrador</h3>
-          <p>3 sillones dentales operando al capacidad óptima · 42 citas confirmadas para hoy</p>
+          <h3>Bienvenido de nuevo, {{ user.nombre }} {{ user.apellidos }}</h3>
+          <p>{{ sillones|length }} sillones dentales configurados · {{ citas_hoy|length }} citas registradas para hoy</p>
         </div>
-
         <div class="welcome-actions">
-          <button class="btn btn-primary" onclick="nuevaCita()">＋ Nueva Cita</button>
-          <button class="btn btn-secondary" onclick="exportarReporte()">Exportar Reporte</button>
+          <button type="button" class="btn btn-primary" onclick="document.getElementById('modalNuevaCita').classList.add('open')">＋ Nueva Cita</button>
+          <button type="button" class="btn btn-secondary" onclick="exportarReporte()">Exportar Reporte</button>
         </div>
       </section>
 
-      <!-- STATS -->
       <section class="stats">
-
         <div class="stat-card">
           <div class="stat-top">
             <div class="stat-icon">＋</div>
             <div>
               <h4>Citas de hoy</h4>
-              <div class="stat-number">42</div>
+              <div class="stat-number">{{ citas_hoy|length }}</div>
             </div>
           </div>
-          <div class="stat-footer"><span class="green">+12%</span> &nbsp;comparado con ayer</div>
+          <div class="stat-footer"><span class="green">{{ total_pacientes }}</span> pacientes registrados</div>
         </div>
 
         <div class="stat-card">
           <div class="stat-top">
             <div class="stat-icon" style="color:#00a66a">$</div>
             <div>
-              <h4>Ingresos del mes</h4>
-              <div class="stat-number">$18,450</div>
+              <h4>Ingresos recaudados</h4>
+              <div class="stat-number">${{ "{:,.0f}".format(ingresos_total) }}</div>
             </div>
           </div>
-          <div class="stat-footer"><span class="green">92%</span> &nbsp;de la meta mensual ($20k)</div>
+          <div class="stat-footer">Por cobrar: <span class="orange-text">${{ "{:,.0f}".format(saldo_pendiente) }}</span></div>
         </div>
 
         <div class="stat-card">
@@ -789,10 +101,10 @@ td small {
             <div class="stat-icon">◯</div>
             <div>
               <h4>Ocupación sillones</h4>
-              <div class="stat-number">88%</div>
+              <div class="stat-number">{{ ocupacion_pct }}%</div>
             </div>
           </div>
-          <div class="stat-footer"><span class="blue">3 Box Activos</span> · Mantenimientos</div>
+          <div class="stat-footer"><span class="blue">{{ sillones|length }} Box Activos</span></div>
         </div>
 
         <div class="stat-card">
@@ -800,102 +112,65 @@ td small {
             <div class="stat-icon" style="color:#864cff">♙</div>
             <div>
               <h4>Médicos activos</h4>
-              <div class="stat-number">8 / 9</div>
+              <div class="stat-number">{{ medicos_activos }} / {{ medicos_total }}</div>
             </div>
           </div>
-          <div class="stat-footer"><span class="purple">1 de guardia</span> · 8 en sillón</div>
+          <div class="stat-footer"><span class="purple">{{ medicos_guardia }} de guardia</span></div>
         </div>
-
       </section>
 
-      <!-- MIDDLE -->
       <section class="middle">
-
-        <!-- SPECIALTY PANEL -->
         <div class="panel">
           <h3 class="panel-title">Demanda por Especialidad Odontológica</h3>
-          <p class="panel-subtitle">Distribución de citas agendadas este mes por área clínica</p>
-
+          <p class="panel-subtitle">Distribución de citas activas por área clínica</p>
+          {% for d in demanda %}
           <div class="specialty">
             <div class="specialty-info">
-              <span>Ortodoncia & Brackets</span>
-              <span class="blue">35% (148 citas)</span>
+              <span>{{ d.especialidad }}</span>
+              <span class="blue">{{ d.pct }}% ({{ d.total }} citas)</span>
             </div>
             <div class="bar">
-              <div class="bar-fill fill-blue" style="width:35%"></div>
+              <div class="bar-fill {{ ['fill-blue','fill-green','fill-orange'][loop.index0 % 3] }}" style="width:{{ d.pct }}%"></div>
             </div>
           </div>
-
-          <div class="specialty">
-            <div class="specialty-info">
-              <span>Profilaxis & Limpieza Dental</span>
-              <span style="color:#00a88b">28% (118 citas)</span>
-            </div>
-            <div class="bar">
-              <div class="bar-fill fill-green" style="width:28%"></div>
-            </div>
-          </div>
-
-          <div class="specialty">
-            <div class="specialty-info">
-              <span>Endodoncia & Restauración</span>
-              <span style="color:#f4a000">21% (89 citas)</span>
-            </div>
-            <div class="bar">
-              <div class="bar-fill fill-orange" style="width:21%"></div>
-            </div>
-          </div>
+          {% endfor %}
         </div>
 
-        <!-- CHAIRS PANEL -->
         <div class="panel">
           <h3 class="panel-title">Estado de Sillones Quirúrgicos</h3>
-          <p class="panel-subtitle">Monitoreo en vivo de los 3 box dentales</p>
-
-          <div class="chair">
-            <span class="chair-name">🟢 Sillón 1 (General)</span>
-            <span class="chair-doctor">Dr. Antonio Ramírez</span>
-            <span></span>
-            <span class="status occupied">OCUPADO</span>
-          </div>
-
-          <div class="chair">
-            <span class="chair-name">🟢 Sillón 2 (Ortodoncia)</span>
-            <span class="chair-doctor">Dr. Antonio Ramírez</span>
-            <span></span>
-            <span class="status occupied">OCUPADO</span>
-          </div>
-
-          <div class="chair available">
-            <span class="chair-name">🔵 Sillón 3 (Cirugía / End.)</span>
-            <span class="chair-doctor">Esterilización completa</span>
-            <span></span>
-            <span class="status free">DISPONIBLE</span>
-          </div>
+          <p class="panel-subtitle">Monitoreo y control de los {{ sillones|length }} box dentales</p>
+          {% for s in sillones %}
+          <form method="POST" action="{{ url_for('actualizar_sillon', sillon_id=s.id) }}" class="chair-row {{ 'available' if s.estado == 'Disponible' else ('maintenance' if s.estado != 'Ocupado' else '') }}">
+            <div>
+              <span class="chair-name" style="display:block;font-weight:bold;">{{ s.nombre }} ({{ s.area }})</span>
+              <span class="chair-doctor">{{ s.medico_nombre or 'Sin asignar' }}</span>
+            </div>
+            <select name="estado" onchange="this.form.submit()" style="padding:5px;border-radius:5px;border:1px solid #d5dfeb;font-size:9px;background:white;">
+              {% for est in ['Disponible', 'Ocupado', 'Esterilización', 'Mantenimiento'] %}
+                <option value="{{ est }}" {{ 'selected' if s.estado == est else '' }}>{{ est }}</option>
+              {% endfor %}
+            </select>
+          </form>
+          {% endfor %}
         </div>
-
       </section>
 
-      <!-- APPOINTMENTS -->
       <section class="appointments">
-
-        <div class="table-heading">
+        <div class="table-heading" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
           <div>
             <h3>Flujo de Citas del Día</h3>
             <p>Registro en tiempo real de ingresos y consultas clínicas</p>
           </div>
-
           <div class="filters">
-            <button class="filter active" onclick="filtrar('Todas',this)">Todas (42)</button>
-            <button class="filter" onclick="filtrar('En Sillón',this)">En Sillón (2)</button>
-            <button class="filter" onclick="filtrar('En Espera',this)">En Espera (4)</button>
-            <button class="filter" onclick="filtrar('Atendidas',this)">Atendidas</button>
+            <button type="button" class="filter active" onclick="filtrar('Todas',this)">Todas ({{ citas_hoy|length }})</button>
+            <button type="button" class="filter" onclick="filtrar('En Sillón',this)">En Sillón</button>
+            <button type="button" class="filter" onclick="filtrar('En Espera',this)">En Espera</button>
+            <button type="button" class="filter" onclick="filtrar('Finalizada',this)">Atendidas</button>
           </div>
         </div>
 
         <div class="table-wrap">
           <table id="tablaCitas">
-
             <thead>
               <tr>
                 <th>HORA</th>
@@ -906,129 +181,123 @@ td small {
                 <th>ESTADO</th>
               </tr>
             </thead>
-
             <tbody id="citasBody">
-
-              <tr data-estado="En Sillón">
-                <td class="time">09:00 AM</td>
+              {% for c in citas_hoy %}
+              <tr data-estado="{{ c.estado }}">
+                <td class="time">{{ c.hora_inicio }}</td>
                 <td>
-                  <strong>Uriel Manzano M</strong>
-                  <small>Exp: #OD-4029 · Tel: 55-4123-8890</small>
+                  <a href="{{ url_for('expediente_paciente', paciente_id=c.paciente_id) }}">
+                    <strong>{{ c.paciente_nombre }} {{ c.paciente_apellidos }}</strong>
+                    <small>Exp: {{ c.expediente }} · Tel: {{ c.paciente_telefono }}</small>
+                  </a>
                 </td>
-                <td>Profilaxis & Limpieza Ultrasónica</td>
-                <td>Dr. Antonio Ramírez</td>
-                <td><strong>Box 1</strong></td>
-                <td><span class="state in">En Sillón</span></td>
-              </tr>
-
-              <tr data-estado="En Espera">
-                <td class="time">09:30 AM</td>
+                <td>{{ c.motivo }}</td>
+                <td>{{ c.medico_nombre }} {{ c.medico_apellidos }}</td>
+                <td><strong>{{ c.sillon_nombre }}</strong></td>
                 <td>
-                  <strong>César Calderón F.</strong>
-                  <small>Exp: #OD-3911 · Tel: 55-9872-3311</small>
+                  <form method="POST" action="{{ url_for('actualizar_estado_cita', cita_id=c.id) }}">
+                    <select name="estado" onchange="this.form.submit()" class="state {{ 'in' if c.estado == 'En Sillón' else ('waiting' if c.estado == 'En Espera' else 'confirmed') }}" style="border:none;">
+                      {% for st in ['Confirmada', 'En Espera', 'En Sillón', 'Finalizada', 'Cancelada'] %}
+                        <option value="{{ st }}" {{ 'selected' if c.estado == st else '' }}>{{ st }}</option>
+                      {% endfor %}
+                    </select>
+                  </form>
                 </td>
-                <td>Ajuste de Brackets Ortodoncia</td>
-                <td>Dra. Karen Hernández</td>
-                <td><strong>Box 2</strong></td>
-                <td><span class="state waiting">En Espera</span></td>
               </tr>
-
-              <tr data-estado="Confirmada">
-                <td class="time">10:15 AM</td>
-                <td>
-                  <strong>Antonio Ramírez</strong>
-                  <small>Exp: #OD-4129 · Tel: 55-6671-9922</small>
-                </td>
-                <td>Valoración Inicial & Odontograma</td>
-                <td>Dr. Pedro Salinas</td>
-                <td><strong>Box 3</strong></td>
-                <td><span class="state confirmed">Confirmada</span></td>
-              </tr>
-
+              {% else %}
+              <tr><td colspan="6" style="text-align:center;padding:20px;color:#8291a5;">No hay citas programadas para hoy.</td></tr>
+              {% endfor %}
             </tbody>
           </table>
         </div>
-
       </section>
-
     </div>
   </main>
 </div>
 
+<!-- MODAL NUEVA CITA -->
+<div class="modal-overlay" id="modalNuevaCita">
+  <div class="modal">
+    <h3>Agendar Nueva Cita</h3>
+    <form method="POST" action="{{ url_for('crear_cita') }}">
+      <div class="form-group">
+        <label>Paciente *</label>
+        <select name="paciente_id" required>
+          {% for p in pacientes %}
+            <option value="{{ p.id }}">{{ p.expediente }} · {{ p.nombre }} {{ p.apellidos }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Odontólogo *</label>
+          <select name="medico_id" required>
+            {% for m in medicos %}
+              <option value="{{ m.id }}">{{ m.nombre }} {{ m.apellidos }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Sillón *</label>
+          <select name="sillon_id" required>
+            {% for s in sillones %}
+              <option value="{{ s.id }}">{{ s.nombre }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Fecha *</label>
+          <input type="date" name="fecha" value="{{ today }}" required>
+        </div>
+        <div class="form-group">
+          <label>Hora *</label>
+          <input type="time" name="hora_inicio" value="10:00" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Motivo / Procedimiento *</label>
+        <input type="text" name="motivo" required placeholder="Ej. Profilaxis & Limpieza Ultrasónica">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-light" onclick="document.getElementById('modalNuevaCita').classList.remove('open')">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Guardar Cita</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <script>
-  // MENÚ LATERAL
-  function cambiarMenu(elemento) {
-    document.querySelectorAll(".menu-item").forEach(item => {
-      item.classList.remove("active");
-    });
-
-    elemento.classList.add("active");
-  }
-
-  // FILTROS DE CITAS
   function filtrar(estado, boton) {
-    document.querySelectorAll(".filter").forEach(item => {
-      item.classList.remove("active");
-    });
-
+    document.querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
     boton.classList.add("active");
-
-    const filas = document.querySelectorAll("#citasBody tr");
-
-    filas.forEach(fila => {
-      if (estado === "Todas") {
-        fila.style.display = "";
-      } else if (estado === "Atendidas") {
-        fila.style.display = "none";
-      } else {
-        fila.style.display =
-          fila.dataset.estado === estado ? "" : "none";
-      }
+    document.querySelectorAll("#citasBody tr").forEach(fila => {
+      if (!fila.dataset.estado) return;
+      fila.style.display = (estado === "Todas" || fila.dataset.estado === estado) ? "" : "none";
     });
   }
 
-  // BUSCADOR
   document.getElementById("buscador").addEventListener("input", function() {
     const texto = this.value.toLowerCase();
-    const filas = document.querySelectorAll("#citasBody tr");
-
-    filas.forEach(fila => {
-      fila.style.display = fila.textContent.toLowerCase().includes(texto)
-        ? ""
-        : "none";
+    document.querySelectorAll("#citasBody tr").forEach(fila => {
+      fila.style.display = fila.textContent.toLowerCase().includes(texto) ? "" : "none";
     });
   });
 
-  // NUEVA CITA
-  function nuevaCita() {
-    alert("Aquí se abrirá el formulario para registrar una nueva cita.");
-  }
-
-  // EXPORTAR REPORTE CSV
   function exportarReporte() {
     const filas = document.querySelectorAll("#tablaCitas tr");
     let csv = [];
-
     filas.forEach(fila => {
       const celdas = [...fila.querySelectorAll("th, td")];
-      const datos = celdas.map(celda =>
-        '"' + celda.innerText.replace(/"/g, '""') + '"'
-      );
-      csv.push(datos.join(","));
+      csv.push(celdas.map(c => '"' + c.innerText.replace(/"/g, '""').replace(/\n/g, ' ') + '"').join(","));
     });
-
-    const archivo = new Blob(
-      [csv.join("\n")],
-      { type: "text/csv;charset=utf-8;" }
-    );
-
+    const archivo = new Blob([csv.join("\n")], { type: "text/csv;charset=utf-8;" });
     const enlace = document.createElement("a");
     enlace.href = URL.createObjectURL(archivo);
     enlace.download = "reporte_citas.csv";
     enlace.click();
-    URL.revokeObjectURL(enlace.href);
   }
 </script>
-
 </body>
 </html>

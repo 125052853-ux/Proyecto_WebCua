@@ -1,11 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DentAllClinic · Gestión Odontológica Integral</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='Style.css') }}">
 </head>
-<body>
-    
+<body style="background:#f5f8fc;">
+
+  <header style="background:#0b2742;color:white;padding:14px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="logo-icon">D</div>
+      <div>
+        <strong style="font-size:15px;">DentAllClinic</strong>
+        <small style="display:block;font-size:8px;color:#92a9c2;">CLÍNICA ODONTOLÓGICA INTEGRAL</small>
+      </div>
+    </div>
+    <nav style="display:flex;gap:14px;align-items:center;font-size:11px;">
+      <a href="#servicios" style="color:#cfe0f2;">Especialidades</a>
+      <a href="#equipo" style="color:#cfe0f2;">Especialistas</a>
+      <a href="{{ url_for('login') }}" class="btn btn-primary">Ingresar al Portal</a>
+    </nav>
+  </header>
+
+  <main style="max-width:1120px;margin:0 auto;padding:20px;">
+    <section class="hero-landing">
+      <div style="max-width:640px;">
+        <span style="display:inline-block;background:rgba(255,255,255,0.16);padding:5px 10px;border-radius:6px;font-size:10px;font-weight:bold;margin-bottom:12px;">SISTEMA CLÍNICO · 3 BOXES QUIRÚRGICOS ACTIVOS</span>
+        <h1 style="font-size:32px;line-height:1.15;margin-bottom:12px;">Atención dental de precisión, agenda digital y seguimiento 360°</h1>
+        <p style="font-size:13px;color:#d8ecff;line-height:1.5;margin-bottom:20px;">
+          Consulta tu odontograma FDI, agenda tu cita por sillón en tiempo real, descarga recetas y revisa tu plan de tratamiento desde un solo portal.
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="{{ url_for('login') }}" class="btn btn-light" style="color:#0b2742;padding:11px 18px;">Acceso Personal / Paciente</a>
+          <a href="{{ url_for('login') }}?modo=registro" class="btn btn-green" style="padding:11px 18px;">Soy Paciente Nuevo · Registrarme</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios" style="margin-bottom:28px;">
+      <h2 style="font-size:18px;color:#17263b;margin-bottom:4px;">Especialidades & Arancel Oficial</h2>
+      <p style="font-size:11px;color:#7e8da3;margin-bottom:14px;">Procedimientos estandarizados con equipo rotatorio y esterilización certificada</p>
+      <div class="doctors-grid">
+        {% for s in servicios %}
+        <div class="panel">
+          <span class="state confirmed" style="margin-bottom:8px;">{{ s.especialidad }}</span>
+          <h3 style="font-size:13px;margin-bottom:4px;">{{ s.nombre }}</h3>
+          <p style="font-size:10px;color:#64748b;margin-bottom:10px;">{{ s.descripcion }} · {{ s.duracion_texto }}</p>
+          <strong style="font-size:16px;color:#008dce;">${{ "{:,.0f}".format(s.precio) }} MXN</strong>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="equipo" style="margin-bottom:28px;">
+      <h2 style="font-size:18px;color:#17263b;margin-bottom:4px;">Cuerpo Odontológico Certificado</h2>
+      <p style="font-size:11px;color:#7e8da3;margin-bottom:14px;">Especialistas asignados por sillón dental</p>
+      <div class="doctors-grid">
+        {% for m in medicos %}
+        <div class="doctor-card">
+          <div class="doctor-head">
+            <div class="doctor-avatar">{{ m.nombre[0] }}{{ m.apellidos[0] }}</div>
+            <div>
+              <strong style="font-size:13px;color:#17263b;">{{ m.nombre }} {{ m.apellidos }}</strong>
+              <div style="font-size:10px;color:#008dce;font-weight:bold;">{{ m.especialidad }}</div>
+              <small style="font-size:9px;color:#8291a5;">Céd. Prof. {{ m.cedula }} · {{ m.experiencia_anos }} años exp.</small>
+            </div>
+          </div>
+          <div style="font-size:10px;color:#4e6078;border-top:1px solid #edf2f7;padding-top:10px;">
+            <div><strong>Turno:</strong> {{ m.turno }}</div>
+            <div><strong>Días:</strong> {{ m.dias_atencion }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <footer style="background:#0b2742;color:#b8cde2;padding:18px 22px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:11px;">
+      <div>
+        <strong style="color:white;">¿Urgencia Odontológica?</strong> Línea directa 24/7: (55) 8000-DENTALL · contacto@odontoclinic.com
+      </div>
+      <a href="{{ url_for('login') }}" class="btn btn-primary">Ir al Portal Clínico</a>
+    </footer>
+  </main>
+
 </body>
 </html>

@@ -1,638 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Panel Médico - DentalClinic</title>
-
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
-}
-
-body {
-  background: #f5f8fc;
-  color: #1e2d43;
-  font-size: 12px;
-}
-
-.layout {
-  display: flex;
-  min-height: 100vh;
-}
-
-/* SIDEBAR */
-.sidebar {
-  width: 166px;
-  background: #0b2742;
-  color: #9eb2ca;
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-}
-
-.logo {
-  padding: 16px 14px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border-bottom: 1px solid #1c3956;
-}
-
-.logo-icon {
-  background: #078bcb;
-  color: white;
-  width: 24px;
-  height: 24px;
-  display: grid;
-  place-items: center;
-  border-radius: 7px;
-  font-weight: bold;
-}
-
-.logo strong {
-  color: white;
-  font-size: 11px;
-}
-
-.logo small {
-  display: block;
-  font-size: 7px;
-  color: #92a9c2;
-  margin-top: 2px;
-}
-
-.role-box {
-  margin: 13px;
-  padding: 8px;
-  background: #153553;
-  border-radius: 6px;
-  font-size: 8px;
-  color: #e1ebf7;
-}
-
-.menu {
-  padding: 4px 9px;
-}
-
-.menu-item {
-  padding: 11px 9px;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  border-radius: 6px;
-  margin-bottom: 3px;
-  font-size: 10px;
-  cursor: pointer;
-  color: #8ea4bd;
-}
-
-.menu-item:hover {
-  background: #173b5d;
-  color: white;
-}
-
-.menu-item.active {
-  background: #078bcb;
-  color: white;
-}
-
-.sidebar-user {
-  margin: auto 9px 12px;
-  padding: 10px;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  background: #153555;
-  border-radius: 8px;
-}
-
-.avatar {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #008dce;
-  color: white;
-  display: grid;
-  place-items: center;
-}
-
-.sidebar-user strong {
-  font-size: 8px;
-  color: white;
-}
-
-.sidebar-user small {
-  display: block;
-  font-size: 7px;
-  color: #8da8c4;
-  margin-top: 3px;
-}
-
-/* MAIN */
-.main {
-  flex: 1;
-  min-width: 0;
-}
-
-.topbar {
-  background: white;
-  border-bottom: 1px solid #e5ebf3;
-  padding: 12px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.page-title h2 {
-  font-size: 14px;
-  color: #18263a;
-}
-
-.page-title p {
-  font-size: 8px;
-  color: #7d8da3;
-  margin-top: 4px;
-}
-
-.top-actions {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.search {
-  border: 1px solid #e0e8f1;
-  background: #f8fafc;
-  padding: 8px;
-  width: 205px;
-  border-radius: 6px;
-  outline: none;
-  font-size: 9px;
-}
-
-.search:focus {
-  border-color: #008dce;
-}
-
-.date {
-  padding: 7px 10px;
-  border: 1px solid #d0e8ff;
-  color: #0087c9;
-  background: #f0f8ff;
-  border-radius: 5px;
-  font-size: 8px;
-}
-
-.icon-btn {
-  background: #eff4f9;
-  padding: 8px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.avatar-top {
-  background: #008dce;
-  color: white;
-  border-radius: 6px;
-  padding: 8px;
-  font-size: 9px;
-}
-
-/* CONTENT */
-.content {
-  padding: 14px 20px;
-}
-
-/* ASSIGNMENT BANNER */
-.assignment {
-  background: #0c2946;
-  color: white;
-  border-radius: 9px;
-  padding: 12px 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.assignment-info {
-  display: flex;
-  gap: 9px;
-  align-items: flex-start;
-}
-
-.dot {
-  color: #00c58b;
-  font-size: 16px;
-}
-
-.assignment h3 {
-  font-size: 9px;
-  margin-bottom: 4px;
-}
-
-.assignment p {
-  font-size: 8px;
-  color: #a8bfd4;
-}
-
-.actions {
-  display: flex;
-  gap: 6px;
-}
-
-.btn {
-  padding: 8px 10px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 8px;
-}
-
-.btn-blue {
-  background: #008dce;
-  color: white;
-}
-
-.btn-dark {
-  background: #183c5e;
-  border: 1px solid #285175;
-  color: white;
-}
-
-.btn-green {
-  background: #00ae82;
-  color: white;
-}
-
-.btn:hover {
-  opacity: .85;
-}
-
-/* STATS */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.stat {
-  background: white;
-  border: 1px solid #e5ebf3;
-  padding: 12px;
-  border-radius: 9px;
-}
-
-.stat h4 {
-  font-size: 8px;
-  font-weight: normal;
-  color: #65758c;
-  text-transform: uppercase;
-}
-
-.number {
-  font-size: 16px;
-  font-weight: bold;
-  margin-top: 4px;
-}
-
-.stat small {
-  font-size: 8px;
-  color: #8795a8;
-  display: block;
-  margin-top: 6px;
-}
-
-.blue-text {
-  color: #008dce;
-}
-
-.green-text {
-  color: #00a984;
-}
-
-.orange-text {
-  color: #ff9e00;
-}
-
-/* CURRENT PATIENT */
-.current-patient {
-  border: 1px solid #bfe4ff;
-  border-radius: 9px;
-  background: white;
-  margin-bottom: 12px;
-  overflow: hidden;
-}
-
-.patient-strip {
-  background: #eef8ff;
-  border-bottom: 1px solid #d7edff;
-  display: flex;
-  justify-content: space-between;
-  padding: 9px 12px;
-  font-size: 8px;
-  color: #007fc0;
-  gap: 8px;
-}
-
-.patient-content {
-  padding: 13px 18px;
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
-  align-items: center;
-  gap: 14px;
-  min-height: 105px;
-}
-
-.patient-info {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.patient-avatar {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: #e3f4ff;
-  color: #008dce;
-  display: grid;
-  place-items: center;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.patient-info h3 {
-  font-size: 11px;
-  color: #1c2c43;
-  margin-bottom: 4px;
-}
-
-.patient-info p {
-  font-size: 8px;
-  color: #8190a5;
-  line-height: 1.6;
-}
-
-.patient-info .diagnosis {
-  color: #007ec0;
-}
-
-.procedure {
-  border: 1px solid #e4ebf3;
-  background: #f8fafc;
-  padding: 10px;
-  border-radius: 6px;
-}
-
-.procedure small {
-  font-size: 7px;
-  color: #77879d;
-}
-
-.procedure strong {
-  display: block;
-  font-size: 8px;
-  margin: 5px 0;
-  color: #283951;
-}
-
-.procedure p {
-  font-size: 8px;
-  color: #8290a5;
-}
-
-.patient-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.patient-actions button {
-  white-space: nowrap;
-}
-
-/* APPOINTMENTS */
-.agenda {
-  background: white;
-  border: 1px solid #e4ebf3;
-  border-radius: 9px;
-  padding: 14px;
-}
-
-.agenda-header {
-  margin-bottom: 10px;
-}
-
-.agenda-header h3 {
-  font-size: 10px;
-}
-
-.agenda-header p {
-  color: #8291a6;
-  font-size: 8px;
-  margin-top: 4px;
-}
-
-.table-wrap {
-  overflow-x: auto;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 650px;
-}
-
-thead {
-  background: #f7f9fc;
-}
-
-th {
-  text-align: left;
-  padding: 9px;
-  font-size: 7px;
-  color: #5c6e87;
-}
-
-td {
-  border-bottom: 1px solid #f0f3f7;
-  padding: 10px 9px;
-  font-size: 8px;
-  color: #52627a;
-}
-
-td strong {
-  color: #26354b;
-  display: block;
-  margin-bottom: 3px;
-}
-
-td small {
-  color: #8a98aa;
-  font-size: 7px;
-}
-
-.time {
-  color: #008dce;
-  font-weight: bold;
-}
-
-.state {
-  padding: 5px 7px;
-  border-radius: 4px;
-  font-size: 7px;
-  white-space: nowrap;
-}
-
-.wait {
-  background: #fff1c9;
-  color: #b77c00;
-}
-
-.confirmed {
-  background: #e7f2ff;
-  color: #0076bd;
-}
-
-.finished {
-  background: #ddf8e8;
-  color: #009253;
-}
-
-.link {
-  color: #007ec4;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.link:hover {
-  text-decoration: underline;
-}
-
-@media(max-width: 1000px) {
-  .stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .patient-content {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .patient-actions {
-    flex-direction: row;
-    grid-column: 1 / -1;
-  }
-
-  .patient-actions button {
-    flex: 1;
-  }
-}
-
-@media(max-width: 700px) {
-  .sidebar {
-    width: 55px;
-  }
-
-  .logo {
-    justify-content: center;
-    padding: 12px 4px;
-  }
-
-  .logo div:not(.logo-icon),
-  .role-box,
-  .menu-item span:not(:first-child),
-  .sidebar-user div:not(.avatar) {
-    display: none;
-  }
-
-  .menu {
-    padding: 5px;
-  }
-
-  .menu-item {
-    justify-content: center;
-    padding: 12px 4px;
-  }
-
-  .sidebar-user {
-    justify-content: center;
-    padding: 7px 3px;
-  }
-
-  .topbar {
-    padding: 10px;
-  }
-
-  .page-title p {
-    display: none;
-  }
-
-  .search {
-    width: 125px;
-  }
-
-  .content {
-    padding: 10px;
-  }
-
-  .assignment {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .actions {
-    width: 100%;
-  }
-
-  .actions button {
-    flex: 1;
-  }
-
-  .patient-content {
-    grid-template-columns: 1fr;
-  }
-
-  .patient-actions {
-    grid-column: auto;
-  }
-
-  .date {
-    display: none;
-  }
-}
-
-@media(max-width: 420px) {
-  .stats {
-    grid-template-columns: 1fr;
-  }
-
-  .patient-strip {
-    flex-direction: column;
-  }
-
-  .patient-actions {
-    flex-direction: column;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Médicos - DentalClinic</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='Style.css') }}">
 </head>
-
 <body>
-
 <div class="layout">
 
-  <!-- MENU LATERAL -->
   <aside class="sidebar">
-
     <div class="logo">
       <div class="logo-icon">D</div>
       <div>
@@ -641,275 +18,248 @@ td small {
       </div>
     </div>
 
-    <div class="role-box">● &nbsp; ROL: MÉDICO / ODONTÓLOGO</div>
+    <div class="role-box">● &nbsp; ROL: {{ 'ADMINISTRADOR' if user.rol == 'admin' else 'MÉDICO / ODONTÓLOGO' }}</div>
 
     <nav class="menu">
-      <div class="menu-item active" onclick="cambiarMenu(this)">
-        <span>▦</span>
-        <span>Dashboard General</span>
-      </div>
-
-      <div class="menu-item" onclick="cambiarMenu(this)">
-        <span>♟</span>
-        <span>Gestión Pacientes</span>
-      </div>
-
-      <div class="menu-item" onclick="cambiarMenu(this)">
-        <span>▣</span>
-        <span>Gestión Médicos</span>
-      </div>
-
-      <div class="menu-item" onclick="cambiarMenu(this)">
-        <span>▤</span>
-        <span>Agenda y Citas</span>
-      </div>
-
-      <div class="menu-item" onclick="cambiarMenu(this)">
-        <span>✦</span>
-        <span>Odontograma & Servicios</span>
-      </div>
-
-      <div class="menu-item" onclick="cambiarMenu(this)">
-        <span>♙</span>
-        <span>Perfil & Registro</span>
-      </div>
+      <a class="menu-item" href="{{ url_for('dashboard') }}"><span>▦</span><span>Dashboard General</span></a>
+      <a class="menu-item" href="{{ url_for('gestion_pacientes') }}"><span>♟</span><span>Gestión Pacientes</span></a>
+      <a class="menu-item active" href="{{ url_for('gestion_medicos') }}"><span>▣</span><span>Gestión Médicos</span></a>
+      <a class="menu-item" href="{{ url_for('citas') }}"><span>▤</span><span>Agenda y Citas</span></a>
+      <a class="menu-item" href="{{ url_for('servicios') }}"><span>✦</span><span>Odontograma & Servicios</span></a>
+      <a class="menu-item" href="{{ url_for('recetas_pagos') }}"><span>💳</span><span>Recetas & Caja</span></a>
+      <a class="menu-item" href="{{ url_for('perfil') }}"><span>♙</span><span>Perfil & Registro</span></a>
     </nav>
 
     <div class="sidebar-user">
-      <div class="avatar">D</div>
+      <div class="avatar">{{ user.nombre[0] }}</div>
       <div>
-        <strong>Dr. Alejandro R.</strong>
-        <small>Clínica OdontoCare v2.4</small>
+        <strong>{{ user.nombre }} {{ user.apellidos }}</strong>
+        <small>Clínica OdontoCare</small>
       </div>
     </div>
-
+    <a class="logout-link" href="{{ url_for('logout') }}">Cerrar Sesión</a>
   </aside>
 
-  <!-- PANEL PRINCIPAL -->
   <main class="main">
-
     <header class="topbar">
-
       <div class="page-title">
-        <h2>Panel Médico · Dr. Pepito Morales</h2>
-        <p>Turno Matutino (08:00 - 14:00) · Sillón Box 2 Asignado</p>
+        <h2>Gestión de Médicos & Especialistas</h2>
+        <p>Directorio del cuerpo odontológico, asignación de turnos y sillones clínicos</p>
       </div>
-
       <div class="top-actions">
-        <input
-          class="search"
-          id="buscador"
-          type="text"
-          placeholder="⌕ Buscar paciente, cita o historia clínica..."
-        >
-
-        <div class="date">14 Nov 2026 · Hoy</div>
-        <div class="icon-btn" onclick="alert('Notificaciones')">♟</div>
-        <div class="avatar-top">DC</div>
+        <input type="text" id="docSearch" class="search" placeholder="⌕ Buscar odontólogo o especialidad...">
+        <div class="date">{{ today }} · Hoy</div>
+        <div class="avatar-top">{{ user.nombre[0] }}{{ user.apellidos[0] }}</div>
       </div>
-
     </header>
 
     <div class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for cat, msg in messages %}
+            <div class="flash-box {{ 'flash-error' if cat == 'error' else 'flash-success' }}">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
 
-      <!-- SILLÓN ASIGNADO -->
-      <section class="assignment">
-
-        <div class="assignment-info">
-          <span class="dot">●</span>
-          <div>
-            <h3>Sillón Quirúrgico Asignado: Box Dental 02 (Ortodoncia)</h3>
-            <p>Asistente Dental: Enf. Mariana López · Estado de esterilización de instrumental: Óptimo</p>
-          </div>
+      <section class="toolbar">
+        <div class="filters">
+          <button type="button" class="filter active" data-esp="Todos" onclick="filtrarEsp(this)">Todos ({{ medicos|length }})</button>
+          <button type="button" class="filter" data-esp="Ortodoncia" onclick="filtrarEsp(this)">Ortodoncia</button>
+          <button type="button" class="filter" data-esp="Odontología General" onclick="filtrarEsp(this)">General</button>
+          <button type="button" class="filter" data-esp="Endodoncia" onclick="filtrarEsp(this)">Endodoncia</button>
+          <button type="button" class="filter" data-esp="Cirugía" onclick="filtrarEsp(this)">Cirugía</button>
         </div>
 
-        <div class="actions">
-          <button class="btn btn-blue" onclick="abrirOdontograma()">Abrir Odontograma</button>
-          <button class="btn btn-dark" onclick="prescripcion()">＋ Prescripción</button>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="font-size:10px;color:#354961;"><b class="green">●</b> {{ medicos|length }} especialistas registrados</span>
+          {% if user.rol == 'admin' %}
+          <button type="button" class="btn btn-primary" onclick="abrirCrearMedico()">+ Registrar Odontólogo</button>
+          {% endif %}
         </div>
-
       </section>
 
-      <!-- ESTADÍSTICAS -->
-      <section class="stats">
-
-        <div class="stat">
-          <h4>Citas citas hoy</h4>
-          <div class="number blue-text">12</div>
-          <small><span class="green-text">3 ya atendidas · 9 pendientes</span></small>
-        </div>
-
-        <div class="stat">
-          <h4>Tiempo promedio / cita</h4>
-          <div class="number">34 <span style="font-size:10px">min</span></div>
-          <small>Puntualidad en agenda: <span class="blue-text">96%</span></small>
-        </div>
-
-        <div class="stat">
-          <h4>Tratamientos activos</h4>
-          <div class="number green-text">28</div>
-          <small>18 Ortodoncia · 10 Prótesis</small>
-        </div>
-
-        <div class="stat">
-          <h4>Historias por cerrar</h4>
-          <div class="number orange-text">2</div>
-          <small><span class="orange-text">Pendientes de firma digital</span></small>
-        </div>
-
-      </section>
-
-      <!-- PACIENTE ACTUAL -->
-      <section class="current-patient">
-
-        <div class="patient-strip">
-          <strong>● &nbsp; PACIENTE ACTUAL EN SILLÓN 2 · CONSULTA EN PROGRESO (09:00 - 09:45 AM)</strong>
-          <strong>Tiempo transcurrido: 22 min</strong>
-        </div>
-
-        <div class="patient-content">
-
-          <div class="patient-info">
-            <div class="patient-avatar">SV</div>
+      <!-- TARJETAS DESTACADAS -->
+      <section class="doctors-grid" id="doctorsGrid">
+        {% for m in medicos %}
+        <article class="doctor-card" data-esp="{{ m.especialidad }}">
+          <div class="doctor-head">
+            <div class="doctor-avatar" style="background:{{ ['#008dce','#00a88b','#7c3aed','#0b2742'][loop.index0 % 4] }};">{{ m.nombre[0] }}{{ m.apellidos[0] }}</div>
             <div>
-              <h3>Pedrito Valencia Mendoza</h3>
-              <p>Expediente: 24 años · Femenino · Alergias: <span class="green-text">Ninguna conocida</span></p>
-              <p class="diagnosis">
-                Diagnóstico principal: Maloclusión Clase II · Plan: Ortodoncia vestibular maxilar
-              </p>
+              <strong style="font-size:13px;color:#17263b;">{{ m.nombre }} {{ m.apellidos }}</strong>
+              <div style="font-size:10px;color:#008dce;font-weight:bold;">{{ m.especialidad }}</div>
+              <small style="font-size:9px;color:#8291a5;">Céd. Prof. {{ m.cedula }} · {{ m.experiencia_anos }} años exp.</small>
             </div>
           </div>
 
-          <div class="procedure">
-            <small>PROCEDIMIENTO EN CURSO</small>
-            <strong>Cambio de arco NiTi 0.16 sup.</strong>
-            <p>Ligaduras elásticas celestes</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:9px;border-top:1px solid #f0f3f7;padding-top:10px;">
+            <div>
+              <span style="color:#8291a5;display:block;">SILLÓN ASIGNADO</span>
+              <strong style="color:#23344a;">{{ m.sillon_nombre or 'Sin asignar' }}</strong>
+            </div>
+            <div>
+              <span style="color:#8291a5;display:block;">TURNO</span>
+              <strong style="color:#008dce;">{{ m.turno }}</strong>
+            </div>
           </div>
 
-          <div class="patient-actions">
-            <button class="btn btn-blue" onclick="abrirOdontograma()">Abrir Odontograma</button>
-            <button class="btn btn-green" onclick="finalizarConsulta()">Finalizar & Cargar Honorarios</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="state {{ 'in' if m.estado == 'En Consulta' else ('waiting' if m.estado == 'De Guardia' else 'confirmed') }}">{{ m.estado }}</span>
+            <a class="record-btn" href="{{ url_for('citas', vista='odontologo') }}">Ver Agenda</a>
           </div>
-
-        </div>
-
+        </article>
+        {% endfor %}
       </section>
 
-      <!-- AGENDA -->
-      <section class="agenda">
-
-        <div class="agenda-header">
-          <h3>Agenda de Pacientes de Hoy · Dr. Alejandro R.</h3>
-          <p>Secuencia de pacientes programados para el turno matutino</p>
-        </div>
-
+      <!-- DIRECTORIO COMPLETO -->
+      <section class="panel">
+        <h3 class="panel-title">Directorio Completo del Personal Odontológico</h3>
+        <p class="panel-subtitle">Horarios semanales, colegiatura médica y asignación de sillón</p>
         <div class="table-wrap">
-
-          <table id="tablaAgenda">
-
+          <table id="doctorsTable">
             <thead>
               <tr>
-                <th>HORA</th>
-                <th>PACIENTE</th>
-                <th>TRATAMIENTO A REALIZAR</th>
-                <th>HISTORIAL CLÍNICO</th>
+                <th>MÉDICO / ODONTÓLOGO</th>
+                <th>ESPECIALIDAD</th>
+                <th>DÍAS DE ATENCIÓN</th>
+                <th>SILLÓN BOX</th>
                 <th>ESTADO</th>
+                <th>ACCIONES</th>
               </tr>
             </thead>
-
             <tbody>
-
-              <tr>
-                <td class="time">10:00 AM</td>
+              {% for m in medicos %}
+              <tr data-esp="{{ m.especialidad }}">
                 <td>
-                  <strong>Hernán Hernández Castro</strong>
-                  <small>Exp: OD-3811 · 31 años</small>
+                  <strong>{{ m.nombre }} {{ m.apellidos }}</strong>
+                  <small>Céd. {{ m.cedula }} · {{ m.email }}</small>
                 </td>
-                <td>Cementado de tubos molares #16 y #26</td>
-                <td><span class="link" onclick="verHistoria('Hernán Hernández Castro')">Ver Ficha & Radiografía</span></td>
-                <td><span class="state wait">En Sala de Espera</span></td>
-              </tr>
-
-              <tr>
-                <td class="time">11:00 AM</td>
+                <td><span class="blue" style="font-weight:bold;">{{ m.especialidad }}</span></td>
+                <td>{{ m.dias_atencion }}</td>
+                <td><strong>{{ m.sillon_nombre or 'Sin asignar' }}</strong></td>
+                <td><span class="state {{ 'in' if m.estado == 'En Consulta' else ('waiting' if m.estado == 'De Guardia' else 'confirmed') }}">{{ m.estado }}</span></td>
                 <td>
-                  <strong>Alejandra Garza Romero</strong>
-                  <small>Exp: OD-4318 · 19 años</small>
+                  <div style="display:flex;gap:5px;">
+                    {% if user.rol == 'admin' %}
+                    <button type="button" class="record-btn" onclick='abrirEditarMedico({{ m|tojson }})'>Editar</button>
+                    <form method="POST" action="{{ url_for('eliminar_medico', medico_id=m.id) }}" onsubmit="return confirm('¿Dar de baja al odontólogo {{ m.nombre }} {{ m.apellidos }}?');">
+                      <button type="submit" class="record-btn" style="color:#dc2626;">Eliminar</button>
+                    </form>
+                    {% else %}
+                    <a class="record-btn" href="{{ url_for('citas', vista='odontologo') }}">Agenda</a>
+                    {% endif %}
+                  </div>
                 </td>
-                <td>Control mensual alineadores invisibles</td>
-                <td><span class="link" onclick="verHistoria('Alejandra Garza Romero')">Ver Ficha & Escáner 3D</span></td>
-                <td><span class="state confirmed">Confirmada</span></td>
               </tr>
-
-              <tr>
-                <td class="time">12:15 PM</td>
-                <td>
-                  <strong>Daniel Cordero Paz</strong>
-                  <small>Exp: OD-2994 · 42 años</small>
-                </td>
-                <td>Retiro de brackets & molde de contención</td>
-                <td><span class="link" onclick="verHistoria('Daniel Cordero Paz')">Ver Ficha & Fotos Finales</span></td>
-                <td><span class="state confirmed">Confirmada</span></td>
-              </tr>
-
+              {% endfor %}
             </tbody>
-
           </table>
-
         </div>
-
       </section>
-
     </div>
   </main>
-
 </div>
 
+{% if user.rol == 'admin' %}
+<div class="modal-overlay" id="modalMedico">
+  <div class="modal">
+    <h3 id="modalMedTitle">Registrar Odontólogo</h3>
+    <form method="POST" id="formMedico" action="{{ url_for('crear_medico') }}">
+      <div class="form-row">
+        <div class="form-group"><label>Nombre *</label><input type="text" name="nombre" id="mNombre" required></div>
+        <div class="form-group"><label>Apellidos *</label><input type="text" name="apellidos" id="mApellidos" required></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Cédula Profesional *</label><input type="text" name="cedula" id="mCedula" required></div>
+        <div class="form-group"><label>Especialidad *</label><input type="text" name="especialidad" id="mEspecialidad" required value="Odontología General"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Correo Institucional *</label><input type="email" name="email" id="mEmail" required></div>
+        <div class="form-group"><label>Teléfono *</label><input type="tel" name="telefono" id="mTelefono" required></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Sillón Asignado</label>
+          <select name="sillon_id" id="mSillon">
+            <option value="">Sin asignar</option>
+            {% for s in sillones %}
+              <option value="{{ s.id }}">{{ s.nombre }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Turno *</label>
+          <input type="text" name="turno" id="mTurno" value="Matutino (08:00-14:00)" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Días de Atención *</label><input type="text" name="dias_atencion" id="mDias" value="Lunes a Viernes" required></div>
+        <div class="form-group">
+          <label>Estado</label>
+          <select name="estado" id="mEstado">
+            <option value="Disponible">Disponible</option>
+            <option value="En Consulta">En Consulta</option>
+            <option value="De Guardia">De Guardia</option>
+            <option value="Inactivo">Inactivo</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group" id="passWrap">
+        <label>Contraseña inicial (mínimo 8 caracteres)</label>
+        <input type="password" name="password" id="mPass" minlength="8" value="Doctor2026!">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-light" onclick="document.getElementById('modalMedico').classList.remove('open')">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Guardar Odontólogo</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endif %}
+
 <script>
-  // CAMBIAR OPCIÓN DEL MENÚ
-  function cambiarMenu(elemento) {
-    document.querySelectorAll(".menu-item").forEach(item => {
-      item.classList.remove("active");
+  let espFiltro = "Todos";
+  function filtrarEsp(btn) {
+    document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    espFiltro = btn.dataset.esp.toLowerCase();
+    aplicarFiltroMedicos();
+  }
+  document.getElementById("docSearch").addEventListener("input", aplicarFiltroMedicos);
+
+  function aplicarFiltroMedicos() {
+    const q = document.getElementById("docSearch").value.toLowerCase();
+    document.querySelectorAll("#doctorsGrid .doctor-card, #doctorsTable tbody tr").forEach(el => {
+      const textOk = el.textContent.toLowerCase().includes(q);
+      const espOk = espFiltro === "todos" || (el.dataset.esp || "").toLowerCase().includes(espFiltro);
+      el.style.display = (textOk && espOk) ? "" : "none";
     });
-
-    elemento.classList.add("active");
   }
 
-  // BUSCADOR DE PACIENTES EN LA AGENDA
-  document.getElementById("buscador").addEventListener("input", function() {
-    const texto = this.value.toLowerCase();
-
-    document.querySelectorAll("#tablaAgenda tbody tr").forEach(fila => {
-      fila.style.display = fila.textContent.toLowerCase().includes(texto)
-        ? ""
-        : "none";
-    });
-  });
-
-  // BOTÓN ODONTOGRAMA
-  function abrirOdontograma() {
-    alert("Se abrirá el odontograma del paciente actual.");
+  function abrirCrearMedico() {
+    document.getElementById("modalMedTitle").textContent = "Registrar Nuevo Odontólogo";
+    document.getElementById("formMedico").action = "{{ url_for('crear_medico') }}";
+    document.getElementById("formMedico").reset();
+    document.getElementById("passWrap").style.display = "block";
+    document.getElementById("modalMedico").classList.add("open");
   }
 
-  // PRESCRIPCIÓN
-  function prescripcion() {
-    alert("Se abrirá el módulo de prescripciones.");
-  }
-
-  // FINALIZAR CONSULTA
-  function finalizarConsulta() {
-    const confirmar = confirm("¿Desea finalizar la consulta actual?");
-
-    if (confirmar) {
-      alert("Consulta finalizada. Se abrirá el apartado de honorarios.");
-    }
-  }
-
-  // HISTORIAL CLÍNICO
-  function verHistoria(nombre) {
-    alert("Abriendo historial clínico de: " + nombre);
+  function abrirEditarMedico(m) {
+    document.getElementById("modalMedTitle").textContent = "Editar Odontólogo";
+    document.getElementById("formMedico").action = "/medicos/editar/" + m.id;
+    document.getElementById("mNombre").value = m.nombre || "";
+    document.getElementById("mApellidos").value = m.apellidos || "";
+    document.getElementById("mCedula").value = m.cedula || "";
+    document.getElementById("mEspecialidad").value = m.especialidad || "";
+    document.getElementById("mEmail").value = m.email || "";
+    document.getElementById("mTelefono").value = m.telefono || "";
+    document.getElementById("mSillon").value = m.sillon_id || "";
+    document.getElementById("mTurno").value = m.turno || "";
+    document.getElementById("mDias").value = m.dias_atencion || "";
+    document.getElementById("mEstado").value = m.estado || "Disponible";
+    document.getElementById("passWrap").style.display = "none";
+    document.getElementById("modalMedico").classList.add("open");
   }
 </script>
-
 </body>
 </html>

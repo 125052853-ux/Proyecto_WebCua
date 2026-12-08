@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Médico - DentalClinic</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='Style.css') }}">
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">D</div>
+      <div>
+        <strong>DentalClinic</strong>
+        <small>GESTIÓN ODONTOLÓGICA</small>
+      </div>
+    </div>
+
+    <div class="role-box">● &nbsp; ROL: MÉDICO / ODONTÓLOGO</div>
+
+    <nav class="menu">
+      <a class="menu-item active" href="{{ url_for('dashboard') }}"><span>▦</span><span>Dashboard General</span></a>
+      <a class="menu-item" href="{{ url_for('gestion_pacientes') }}"><span>♟</span><span>Gestión Pacientes</span></a>
+      <a class="menu-item" href="{{ url_for('gestion_medicos') }}"><span>▣</span><span>Gestión Médicos</span></a>
+      <a class="menu-item" href="{{ url_for('citas') }}"><span>▤</span><span>Agenda y Citas</span></a>
+      <a class="menu-item" href="{{ url_for('servicios') }}"><span>✦</span><span>Odontograma & Servicios</span></a>
+      <a class="menu-item" href="{{ url_for('recetas_pagos') }}"><span>💳</span><span>Recetas & Caja</span></a>
+      <a class="menu-item" href="{{ url_for('perfil') }}"><span>♙</span><span>Perfil & Registro</span></a>
+    </nav>
+
+    <div class="sidebar-user">
+      <div class="avatar">{{ user.nombre[0] }}</div>
+      <div>
+        <strong>{{ user.nombre }} {{ user.apellidos }}</strong>
+        <small>Clínica OdontoCare</small>
+      </div>
+    </div>
+    <a class="logout-link" href="{{ url_for('logout') }}">Cerrar Sesión</a>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="page-title">
+        <h2>Panel Médico · {{ user.nombre }} {{ user.apellidos }}</h2>
+        <p>{{ medico.turno if medico else 'Turno Matutino' }} · {{ medico.sillon_nombre if medico else 'Sillón Asignado' }}</p>
+      </div>
+      <div class="top-actions">
+        <input class="search" id="buscador" type="text" placeholder="⌕ Buscar paciente en agenda...">
+        <div class="date">{{ today }} · Hoy</div>
+        <div class="avatar-top">{{ user.nombre[0] }}{{ user.apellidos[0] }}</div>
+      </div>
+    </header>
+
+    <div class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for cat, msg in messages %}
+            <div class="flash-box {{ 'flash-error' if cat == 'error' else 'flash-success' }}">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <section class="assignment">
+        <div>
+          <h3>Sillón Quirúrgico Asignado: {{ medico.sillon_nombre if medico else 'Box Dental' }} ({{ medico.especialidad if medico else 'Odontología' }})</h3>
+          <p>Cédula Profesional: {{ medico.cedula if medico else user.cedula_profesional }} · Estado: {{ medico.estado if medico else 'En Consulta' }}</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-blue" href="{{ url_for('servicios', paciente_id=(paciente_actual.paciente_id if paciente_actual else 1)) }}">Abrir Odontograma</a>
+          <button type="button" class="btn btn-dark" onclick="document.getElementById('modalReceta').classList.add('open')">＋ Prescripción</button>
+        </div>
+      </section>
+
+      <section class="stats">
+        <div class="stat">
+          <h4>Citas citadas hoy</h4>
+          <div class="number blue-text">{{ citas_hoy|length }}</div>
+          <small><span class="green-text">{{ citas_atendidas }} atendidas · {{ citas_pendientes }} pendientes</span></small>
+        </div>
+        <div class="stat">
+          <h4>Tiempo promedio / cita</h4>
+          <div class="number">35 <span style="font-size:10px">min</span></div>
+          <small>Agenda en tiempo</small>
+        </div>
+        <div class="stat">
+          <h4>Tratamientos activos</h4>
+          <div class="number green-text">{{ tratamientos_activos }}</div>
+          <small>Planes en seguimiento</small>
+        </div>
+        <div class="stat">
+          <h4>Historias por cerrar</h4>
+          <div class="number orange-text">{{ citas_pendientes }}</div>
+          <small><span class="orange-text">Pendientes de cierre clínico</span></small>
+        </div>
+      </section>
+
+      {% if paciente_actual %}
+      <section class="panel" style="border-color:#bfe4ff;margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;background:#eef8ff;padding:8px 12px;border-radius:6px;margin-bottom:12px;font-size:9px;color:#007fc0;">
+          <strong>PACIENTE ACTUAL EN SILLÓN · CONSULTA ({{ paciente_actual.hora_inicio }} - {{ paciente_actual.hora_fin }})</strong>
+          <strong>Estado: {{ paciente_actual.estado }}</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+          <div>
+            <h3 style="font-size:13px;">{{ paciente_actual.paciente_nombre }} {{ paciente_actual.paciente_apellidos }}</h3>
+            <p style="font-size:10px;color:#64748b;margin-top:2px;">
+              Expediente {{ paciente_actual.expediente }} · {{ paciente_actual.paciente_edad }} años · Alergias: <strong class="green-text">{{ paciente_actual.paciente_alergias }}</strong>
+            </p>
+            <p style="font-size:10px;color:#007ec0;margin-top:4px;">Procedimiento: {{ paciente_actual.motivo }}</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-blue" href="{{ url_for('servicios', paciente_id=paciente_actual.paciente_id) }}">Abrir Odontograma</a>
+            <form method="POST" action="{{ url_for('finalizar_y_cobrar', cita_id=paciente_actual.id) }}">
+              <button type="submit" class="btn btn-green">Finalizar & Cargar Honorarios</button>
+            </form>
+          </div>
+        </div>
+      </section>
+      {% endif %}
+
+      <section class="agenda">
+        <div class="agenda-header">
+          <h3>Agenda de Pacientes de Hoy · {{ user.nombre }} {{ user.apellidos }}</h3>
+          <p>Secuencia de pacientes programados para tu sillón</p>
+        </div>
+        <div class="table-wrap">
+          <table id="tablaAgenda">
+            <thead>
+              <tr>
+                <th>HORA</th>
+                <th>PACIENTE</th>
+                <th>TRATAMIENTO A REALIZAR</th>
+                <th>HISTORIAL CLÍNICO</th>
+                <th>ESTADO</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for c in citas_hoy %}
+              <tr>
+                <td class="time">{{ c.hora_inicio }}</td>
+                <td>
+                  <strong>{{ c.paciente_nombre }} {{ c.paciente_apellidos }}</strong>
+                  <small>Exp: {{ c.expediente }} · {{ c.paciente_edad }} años</small>
+                </td>
+                <td>{{ c.motivo }}</td>
+                <td><a href="{{ url_for('expediente_paciente', paciente_id=c.paciente_id) }}" style="color:#007ec4;font-weight:bold;">Ver Ficha & Odontograma</a></td>
+                <td>
+                  <form method="POST" action="{{ url_for('actualizar_estado_cita', cita_id=c.id) }}">
+                    <select name="estado" onchange="this.form.submit()" class="state {{ 'wait' if c.estado == 'En Espera' else ('finished' if c.estado == 'Finalizada' else 'confirmed') }}" style="border:none;">
+                      {% for st in ['Confirmada', 'En Espera', 'En Sillón', 'Finalizada', 'Cancelada'] %}
+                        <option value="{{ st }}" {{ 'selected' if c.estado == st else '' }}>{{ st }}</option>
+                      {% endfor %}
+                    </select>
+                  </form>
+                </td>
+              </tr>
+              {% else %}
+              <tr><td colspan="5" style="text-align:center;padding:20px;color:#8291a5;">Sin citas programadas para hoy.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL PRESCRIPCION -->
+<div class="modal-overlay" id="modalReceta">
+  <div class="modal">
+    <h3>Nueva Prescripción / Receta Médica</h3>
+    <form method="POST" action="{{ url_for('crear_receta') }}">
+      <div class="form-group">
+        <label>Paciente *</label>
+        <select name="paciente_id" required>
+          {% for p in pacientes %}
+            <option value="{{ p.id }}" {{ 'selected' if paciente_actual and paciente_actual.paciente_id == p.id else '' }}>{{ p.expediente }} · {{ p.nombre }} {{ p.apellidos }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Diagnóstico *</label>
+        <input type="text" name="diagnostico" required placeholder="Ej. Post-profilaxis / Control ortodóncico">
+      </div>
+      <div class="form-group">
+        <label>Medicamentos y Dosis *</label>
+        <textarea name="medicamentos" rows="3" required>1. Ibuprofeno 400 mg — 1 tableta cada 8 horas por 3 días</textarea>
+      </div>
+      <div class="form-group">
+        <label>Indicaciones</label>
+        <textarea name="indicaciones" rows="2">Seguir higiene bucal habitual y acudir a revisión.</textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-light" onclick="document.getElementById('modalReceta').classList.remove('open')">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Emitir Receta</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  document.getElementById("buscador").addEventListener("input", function() {
+    const texto = this.value.toLowerCase();
+    document.querySelectorAll("#tablaAgenda tbody tr").forEach(fila => {
+      fila.style.display = fila.textContent.toLowerCase().includes(texto) ? "" : "none";
+    });
+  });
+</script>
+</body>
+</html>

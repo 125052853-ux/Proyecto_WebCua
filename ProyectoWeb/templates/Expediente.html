@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expediente Clínico 360° - DentalClinic</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='Style.css') }}">
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">D</div>
+      <div>
+        <strong>DentalClinic</strong>
+        <small>GESTIÓN ODONTOLÓGICA</small>
+      </div>
+    </div>
+
+    <div class="role-box">● &nbsp; ROL: {{ 'ADMINISTRADOR' if user.rol == 'admin' else 'MÉDICO / ODONTÓLOGO' }}</div>
+
+    <nav class="menu">
+      <a class="menu-item" href="{{ url_for('dashboard') }}"><span>▦</span><span>Dashboard General</span></a>
+      <a class="menu-item active" href="{{ url_for('gestion_pacientes') }}"><span>♟</span><span>Gestión Pacientes</span></a>
+      <a class="menu-item" href="{{ url_for('gestion_medicos') }}"><span>▣</span><span>Gestión Médicos</span></a>
+      <a class="menu-item" href="{{ url_for('citas') }}"><span>▤</span><span>Agenda y Citas</span></a>
+      <a class="menu-item" href="{{ url_for('servicios') }}"><span>✦</span><span>Odontograma & Servicios</span></a>
+      <a class="menu-item" href="{{ url_for('recetas_pagos') }}"><span>💳</span><span>Recetas & Caja</span></a>
+      <a class="menu-item" href="{{ url_for('perfil') }}"><span>♙</span><span>Perfil & Registro</span></a>
+    </nav>
+
+    <div class="sidebar-user">
+      <div class="avatar">{{ user.nombre[0] }}</div>
+      <div>
+        <strong>{{ user.nombre }} {{ user.apellidos }}</strong>
+        <small>Clínica OdontoCare</small>
+      </div>
+    </div>
+    <a class="logout-link" href="{{ url_for('logout') }}">Cerrar Sesión</a>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="page-title">
+        <h2>Expediente Clínico 360° · {{ paciente.expediente }}</h2>
+        <p>Historia integral del paciente, odontograma, recetas y estado financiero</p>
+      </div>
+      <div class="top-actions">
+        <a href="{{ url_for('gestion_pacientes') }}" class="btn btn-light">← Volver al Directorio</a>
+        <a href="{{ url_for('servicios', paciente_id=paciente.id) }}" class="btn btn-primary">Abrir Odontograma</a>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="patient-bar">
+        <div class="patient-info">
+          <strong>{{ paciente.nombre }} {{ paciente.apellidos }} · {{ paciente.edad }} años · {{ paciente.sexo }}</strong>
+          <p>Tel: {{ paciente.telefono }} · Email: {{ paciente.email }} · Alergias: {{ paciente.alergias }} · Estado: {{ paciente.estado }}</p>
+        </div>
+        <div class="patient-actions">
+          <span class="state confirmed">{{ paciente.tratamiento_principal }}</span>
+        </div>
+      </section>
+
+      <div class="middle">
+        <section class="panel">
+          <h3 class="panel-title">Citas Clínicas del Paciente</h3>
+          <p class="panel-subtitle">Historial y próximas consultas programadas</p>
+          <table>
+            <thead>
+              <tr><th>FECHA / HORA</th><th>MOTIVO</th><th>ODONTÓLOGO</th><th>ESTADO</th></tr>
+            </thead>
+            <tbody>
+              {% for c in citas_pac %}
+              <tr>
+                <td class="time">{{ c.fecha }} · {{ c.hora_inicio }}</td>
+                <td>{{ c.motivo }}</td>
+                <td>{{ c.medico_nombre }} {{ c.medico_apellidos }}</td>
+                <td><span class="state confirmed">{{ c.estado }}</span></td>
+              </tr>
+              {% else %}
+              <tr><td colspan="4" style="text-align:center;color:#8291a5;">Sin citas registradas.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </section>
+
+        <section class="panel">
+          <h3 class="panel-title">Hallazgos en Odontograma</h3>
+          <p class="panel-subtitle">Piezas con marcación clínica registrada</p>
+          {% for o in odontograma %}
+          <div class="service" style="margin-bottom:6px;">
+            <strong>Pieza #{{ o.numero_pieza }}</strong>
+            <span class="status progress">{{ o.estado_clinico|upper }}</span>
+          </div>
+          {% else %}
+          <p style="font-size:10px;color:#8291a5;">Todas las piezas sanas / sin marcas registradas.</p>
+          {% endfor %}
+        </section>
+      </div>
+
+      <div class="middle">
+        <section class="panel">
+          <h3 class="panel-title">Recetas Médicas Emitidas</h3>
+          <p class="panel-subtitle">Prescripciones y pautas posoperatorias</p>
+          {% for r in recetas %}
+          <div style="border:1px solid #e3ebf3;background:#f8fafc;border-radius:7px;padding:10px;margin-bottom:8px;">
+            <strong style="font-size:10px;">{{ r.fecha }} · {{ r.diagnostico }}</strong>
+            <p style="font-size:9px;color:#354961;margin-top:4px;white-space:pre-line;">{{ r.medicamentos }}</p>
+            <small style="color:#008dce;font-size:8px;">{{ r.indicaciones }}</small>
+          </div>
+          {% else %}
+          <p style="font-size:10px;color:#8291a5;">Sin recetas emitidas.</p>
+          {% endfor %}
+        </section>
+
+        <section class="panel">
+          <h3 class="panel-title">Pagos y Estado de Cuenta</h3>
+          <p class="panel-subtitle">Cargos y abonos registrados</p>
+          <table>
+            <thead>
+              <tr><th>FOLIO / CONCEPTO</th><th>MONTO</th><th>PAGADO</th><th>ESTADO</th></tr>
+            </thead>
+            <tbody>
+              {% for pg in pagos %}
+              <tr>
+                <td><strong>{{ pg.folio }}</strong><small>{{ pg.concepto }}</small></td>
+                <td>${{ "{:,.2f}".format(pg.monto) }}</td>
+                <td>${{ "{:,.2f}".format(pg.monto_pagado) }}</td>
+                <td><span class="state {{ 'in' if pg.estado == 'Pagado' else 'waiting' }}">{{ pg.estado }}</span></td>
+              </tr>
+              {% else %}
+              <tr><td colspan="4" style="text-align:center;color:#8291a5;">Sin cargos registrados.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

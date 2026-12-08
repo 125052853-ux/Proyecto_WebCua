@@ -1,365 +1,198 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Acceso al Sistema Clínico</title>
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, Helvetica, sans-serif;
-    }
-
-    body {
-      background: #ffffff;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 25px;
-    }
-
-    .login-container {
-      width: 100%;
-      max-width: 450px;
-    }
-
-    h1 {
-      font-size: 21px;
-      color: #172338;
-      margin-bottom: 8px;
-    }
-
-    .subtitle {
-      color: #75839a;
-      font-size: 12px;
-      margin-bottom: 15px;
-    }
-
-    .label-role {
-      font-size: 9px;
-      font-weight: bold;
-      color: #53647c;
-      margin-bottom: 8px;
-    }
-
-    .roles {
-      display: flex;
-      background: #eef3f8;
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 20px;
-      gap: 3px;
-    }
-
-    .role {
-      flex: 1;
-      border: none;
-      background: transparent;
-      padding: 12px 5px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 10px;
-      color: #53647c;
-    }
-
-    .role.active {
-      background: #0788c9;
-      color: white;
-    }
-
-    .info {
-      background: #eef8ff;
-      border: 1px solid #c8e7ff;
-      color: #1682be;
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 10px;
-      margin-bottom: 20px;
-    }
-
-    .field {
-      margin-bottom: 15px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 11px;
-      font-weight: bold;
-      color: #26364d;
-      margin-bottom: 8px;
-    }
-
-    .input-box {
-      display: flex;
-      align-items: center;
-      border: 1px solid #d5dfeb;
-      border-radius: 9px;
-      padding: 0 12px;
-      height: 42px;
-    }
-
-    .input-box:focus-within {
-      border-color: #0788c9;
-    }
-
-    .input-box input {
-      border: none;
-      outline: none;
-      width: 100%;
-      height: 100%;
-      font-size: 12px;
-      color: #27364d;
-      background: transparent;
-    }
-
-    .input-box span {
-      color: #1688c5;
-      cursor: pointer;
-      font-size: 13px;
-    }
-
-    .options {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 22px 0;
-      font-size: 10px;
-      color: #60718a;
-    }
-
-    .remember {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .remember input {
-      accent-color: #0788c9;
-    }
-
-    a {
-      color: #0788c9;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    .login-btn {
-      width: 100%;
-      height: 42px;
-      background: #0788c9;
-      border: none;
-      border-radius: 9px;
-      color: white;
-      font-size: 12px;
-      cursor: pointer;
-      margin-bottom: 20px;
-    }
-
-    .login-btn:hover {
-      background: #0575ad;
-    }
-
-    .message {
-      display: none;
-      padding: 12px;
-      border-radius: 9px;
-      font-size: 10px;
-      margin-bottom: 30px;
-    }
-
-    .message.error {
-      display: block;
-      color: #b42323;
-      background: #fff2f2;
-      border: 1px solid #ffcaca;
-    }
-
-    .message.success {
-      display: block;
-      color: #147c42;
-      background: #effcf4;
-      border: 1px solid #b9ebca;
-    }
-
-    .footer {
-      border-top: 1px solid #edf1f5;
-      text-align: center;
-      padding-top: 20px;
-      color: #74839a;
-      font-size: 11px;
-    }
-
-    @media (max-width: 480px) {
-      body {
-        padding: 20px;
-      }
-
-      h1 {
-        font-size: 20px;
-      }
-
-      .role {
-        font-size: 9px;
-      }
-    }
-  </style>
+  <title>Acceso al Sistema Clínico - DentalClinic</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='Style.css') }}">
 </head>
+<body class="login-page">
 
-<body>
-
-  <div class="login-container">
-
-    <h1>Acceso al Sistema Clínico</h1>
-    <p class="subtitle">Seleccione su rol asignado para ingresar a su panel</p>
-
-    <p class="label-role">SELECCIONAR ROL DE USUARIO</p>
-
-    <div class="roles">
-      <button class="role" onclick="seleccionarRol(this, 'Administrador')">
-        Administrador
-      </button>
-
-      <button class="role active" onclick="seleccionarRol(this, 'Doctor')">
-        Médico / Doctor
-      </button>
-
-      <button class="role" onclick="seleccionarRol(this, 'Paciente')">
-        Paciente
-      </button>
+  <div class="login-card">
+    <div style="margin-bottom: 14px;">
+      <a href="{{ url_for('index') }}" style="font-size:10px;color:#0788c9;font-weight:bold;">← Volver al inicio</a>
     </div>
 
-    <div class="info" id="infoRol">
-      ℹ️ &nbsp; Modo Doctor: acceso a sillón asignado, agenda y odontogramas
-    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for cat, msg in messages %}
+          <div class="flash-box {{ 'flash-error' if cat == 'error' else 'flash-success' }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
 
-    <form id="loginForm">
+    <!-- MODO LOGIN -->
+    <div id="loginBox">
+      <h1 style="font-size:21px;color:#172338;margin-bottom:6px;">Acceso al Sistema Clínico</h1>
+      <p style="color:#75839a;font-size:11px;margin-bottom:14px;">Seleccione su rol asignado para ingresar a su panel</p>
 
-      <div class="field">
-        <label>Correo Institucional o Cédula Profesional *</label>
+      <p style="font-size:9px;font-weight:bold;color:#53647c;margin-bottom:6px;">SELECCIONAR ROL DE USUARIO</p>
 
-        <div class="input-box">
-          <input
-            type="text"
-            id="correo"
-            placeholder="Ingrese su correo o cédula"
-          >
-          <span>●</span>
-        </div>
+      <div class="roles">
+        <button type="button" class="role" onclick="seleccionarRol(this, 'admin')">Administrador</button>
+        <button type="button" class="role active" onclick="seleccionarRol(this, 'doctor')">Médico / Doctor</button>
+        <button type="button" class="role" onclick="seleccionarRol(this, 'paciente')">Paciente</button>
       </div>
 
-      <div class="field">
-        <label>Contraseña Clínica *</label>
-
-        <div class="input-box">
-          <input
-            type="password"
-            id="password"
-            placeholder="Ingrese su contraseña"
-          >
-          <span id="togglePassword" onclick="mostrarPassword()">◉</span>
-        </div>
+      <div class="info-banner" id="infoRol">
+        Modo Doctor: acceso a sillón asignado, agenda y odontogramas
       </div>
 
-      <div class="options">
-        <label class="remember">
-          <input type="checkbox" id="recordar">
-          Mantener sesión en este equipo
-        </label>
+      <form method="POST" action="{{ url_for('login') }}" id="loginForm">
+        <input type="hidden" name="rol" id="rolInput" value="doctor">
 
-        <a href="#" onclick="recuperarPassword(event)">
-          ¿Olvidaste tu contraseña?
+        <div class="form-group">
+          <label>Correo Institucional o Cédula Profesional *</label>
+          <input type="text" name="correo" id="correo" required placeholder="Ingrese su correo o cédula">
+        </div>
+
+        <div class="form-group">
+          <label>Contraseña Clínica *</label>
+          <div style="display:flex;gap:6px;">
+            <input type="password" name="password" id="password" required minlength="8" placeholder="Mínimo 8 caracteres">
+            <button type="button" class="btn btn-light" onclick="mostrarPassword()">Ver</button>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0;font-size:10px;color:#60718a;">
+          <label style="display:flex;align-items:center;gap:6px;">
+            <input type="checkbox" name="recordar" checked> Mantener sesión en este equipo
+          </label>
+          <a href="#" onclick="mostrarModo('recoverBox');return false;" style="color:#0788c9;font-weight:bold;">
+            ¿Olvidaste tu contraseña?
+          </a>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:11px;">
+          Ingresar al Portal Dental
+        </button>
+      </form>
+
+      <div style="margin-top:14px;padding:10px;background:#f8fafc;border:1px solid #e4ebf3;border-radius:8px;font-size:9px;color:#53647c;">
+        <strong>Cuentas de prueba:</strong><br>
+        Admin: <code>admin@odontoclinic.com</code> / <code>Admin2026!</code><br>
+        Médico: <code>dr.morales@odontoclinic.com</code> / <code>Doctor2026!</code><br>
+        Paciente: <code>uriel.manzano@correo.com</code> / <code>Paciente2026!</code>
+      </div>
+
+      <div style="border-top:1px solid #edf1f5;text-align:center;padding-top:14px;margin-top:14px;color:#74839a;font-size:11px;">
+        ¿Eres paciente nuevo?
+        <a href="#" onclick="mostrarModo('registerBox');return false;" style="color:#0788c9;font-weight:bold;">
+          Regístrate para agendar cita
         </a>
       </div>
+    </div>
 
-      <button type="submit" class="login-btn">
-        Ingresar al Portal Dental
-      </button>
+    <!-- MODO REGISTRO PACIENTE NUEVO -->
+    <div id="registerBox" style="display:none;">
+      <a href="#" onclick="mostrarModo('loginBox');return false;" style="font-size:10px;color:#0788c9;font-weight:bold;">← Volver al acceso</a>
+      <h2 style="font-size:18px;color:#172338;margin:10px 0 4px;">Registro de Paciente Nuevo</h2>
+      <p style="color:#75839a;font-size:10px;margin-bottom:14px;">Crea tu expediente digital y agenda tu cita</p>
 
-      <div id="mensaje" class="message"></div>
+      <form method="POST" action="{{ url_for('registro_paciente') }}">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre *</label>
+            <input type="text" name="nombre" required placeholder="Ej. Sofía">
+          </div>
+          <div class="form-group">
+            <label>Apellidos *</label>
+            <input type="text" name="apellidos" required placeholder="Ej. Valencia Mendoza">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Correo Electrónico *</label>
+            <input type="email" name="email" required placeholder="paciente@correo.com">
+          </div>
+          <div class="form-group">
+            <label>Teléfono *</label>
+            <input type="tel" name="telefono" required placeholder="55-1234-5678">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Edad *</label>
+            <input type="number" name="edad" min="1" max="120" value="25" required>
+          </div>
+          <div class="form-group">
+            <label>Sexo *</label>
+            <select name="sexo">
+              <option value="Femenino">Femenino</option>
+              <option value="Masculino">Masculino</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Alergias conocidas</label>
+          <input type="text" name="alergias" placeholder="Ninguna conocida">
+        </div>
+        <div class="form-group">
+          <label>Contraseña Clínica (mínimo 8 caracteres) *</label>
+          <input type="password" name="password" minlength="8" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:11px;">
+          Crear Expediente y Entrar
+        </button>
+      </form>
+    </div>
 
-    </form>
+    <!-- MODO RECUPERAR CONTRASEÑA -->
+    <div id="recoverBox" style="display:none;">
+      <a href="#" onclick="mostrarModo('loginBox');return false;" style="font-size:10px;color:#0788c9;font-weight:bold;">← Volver al acceso</a>
+      <h2 style="font-size:18px;color:#172338;margin:10px 0 4px;">Recuperar Contraseña</h2>
+      <p style="color:#75839a;font-size:10px;margin-bottom:14px;">Verifica tu correo y teléfono registrado para restablecer tu clave</p>
 
-    <div class="footer">
-      ¿Eres paciente nuevo?
-      <a href="#" onclick="registrarse(event)">Regístrate para agendar cita</a>
+      <form method="POST" action="{{ url_for('recuperar_password') }}">
+        <div class="form-group">
+          <label>Correo Registrado *</label>
+          <input type="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label>Teléfono Registrado *</label>
+          <input type="tel" name="telefono" required>
+        </div>
+        <div class="form-group">
+          <label>Nueva Contraseña (mínimo 8 caracteres) *</label>
+          <input type="password" name="new_password" minlength="8" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:11px;">
+          Restablecer Contraseña
+        </button>
+      </form>
     </div>
 
   </div>
 
   <script>
-    let rolActual = "Doctor";
-
     function seleccionarRol(boton, rol) {
-      document.querySelectorAll(".role").forEach(btn => {
-        btn.classList.remove("active");
-      });
-
+      document.querySelectorAll(".role").forEach(b => b.classList.remove("active"));
       boton.classList.add("active");
-      rolActual = rol;
-
+      document.getElementById("rolInput").value = rol;
       const info = document.getElementById("infoRol");
-
-      if (rol === "Administrador") {
-        info.textContent =
-          "ℹ️ Modo Administrador: gestión de usuarios, pacientes y configuración";
-      } else if (rol === "Doctor") {
-        info.textContent =
-          "ℹ️ Modo Doctor: acceso a sillón asignado, agenda y odontogramas";
+      if (rol === "admin") {
+        info.textContent = "Modo Administrador: gestión integral de usuarios, pacientes, médicos y caja";
+      } else if (rol === "doctor") {
+        info.textContent = "Modo Doctor: acceso a sillón asignado, agenda y odontogramas";
       } else {
-        info.textContent =
-          "ℹ️ Modo Paciente: consulta tus citas y tu información clínica";
+        info.textContent = "Modo Paciente: consulta tus citas, historial dental, recetas y estado de cuenta";
       }
-
-      document.getElementById("mensaje").className = "message";
-      document.getElementById("mensaje").textContent = "";
     }
 
     function mostrarPassword() {
       const input = document.getElementById("password");
-
       input.type = input.type === "password" ? "text" : "password";
     }
 
-    document.getElementById("loginForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-
-      const correo = document.getElementById("correo").value.trim();
-      const password = document.getElementById("password").value;
-      const mensaje = document.getElementById("mensaje");
-
-      mensaje.className = "message";
-
-      if (correo === "" || password === "") {
-        mensaje.textContent = "Por favor, complete todos los campos.";
-        mensaje.className = "message error";
-        return;
-      }
-
-      if (password.length < 8) {
-        mensaje.textContent =
-          "La contraseña debe tener al menos 8 caracteres.";
-        mensaje.className = "message error";
-        return;
-      }
-
-      mensaje.textContent =
-        "Formulario validado. Rol seleccionado: " + rolActual;
-      mensaje.className = "message success";
-    });
-
-    function recuperarPassword(e) {
-      e.preventDefault();
-      alert("Función de recuperación de contraseña.");
+    function mostrarModo(id) {
+      ["loginBox", "registerBox", "recoverBox"].forEach(box => {
+        document.getElementById(box).style.display = box === id ? "block" : "none";
+      });
     }
 
-    function registrarse(e) {
-      e.preventDefault();
-      alert("Formulario de registro de paciente.");
+    if (new URLSearchParams(window.location.search).get("modo") === "registro") {
+      mostrarModo("registerBox");
     }
   </script>
 

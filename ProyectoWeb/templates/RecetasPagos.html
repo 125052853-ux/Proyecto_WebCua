@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recetas & Caja - DentalClinic</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='Style.css') }}">
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">D</div>
+      <div>
+        <strong>DentalClinic</strong>
+        <small>GESTIÓN ODONTOLÓGICA</small>
+      </div>
+    </div>
+
+    <div class="role-box">● &nbsp; ROL: {{ 'ADMINISTRADOR' if user.rol == 'admin' else ('MÉDICO / ODONTÓLOGO' if user.rol == 'doctor' else 'PACIENTE') }}</div>
+
+    <nav class="menu">
+      <a class="menu-item" href="{{ url_for('dashboard') }}"><span>▦</span><span>{{ 'Mi Portal' if user.rol == 'paciente' else 'Dashboard General' }}</span></a>
+      {% if user.rol != 'paciente' %}
+      <a class="menu-item" href="{{ url_for('gestion_pacientes') }}"><span>♟</span><span>Gestión Pacientes</span></a>
+      <a class="menu-item" href="{{ url_for('gestion_medicos') }}"><span>▣</span><span>Gestión Médicos</span></a>
+      {% endif %}
+      <a class="menu-item" href="{{ url_for('citas') }}"><span>▤</span><span>{{ 'Mis Citas & Agendar' if user.rol == 'paciente' else 'Agenda y Citas' }}</span></a>
+      <a class="menu-item" href="{{ url_for('servicios') }}"><span>✦</span><span>{{ 'Mi Odontograma' if user.rol == 'paciente' else 'Odontograma & Servicios' }}</span></a>
+      <a class="menu-item active" href="{{ url_for('recetas_pagos') }}"><span>💳</span><span>{{ 'Recetas & Pagos' if user.rol == 'paciente' else 'Recetas & Caja' }}</span></a>
+      <a class="menu-item" href="{{ url_for('perfil') }}"><span>♙</span><span>{{ 'Mi Perfil' if user.rol == 'paciente' else 'Perfil & Registro' }}</span></a>
+    </nav>
+
+    <div class="sidebar-user">
+      <div class="avatar">{{ user.nombre[0] }}</div>
+      <div>
+        <strong>{{ user.nombre }} {{ user.apellidos }}</strong>
+        <small>Clínica OdontoCare</small>
+      </div>
+    </div>
+    <a class="logout-link" href="{{ url_for('logout') }}">Cerrar Sesión</a>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="page-title">
+        <h2>{{ 'Mis Recetas & Estado de Cuenta' if user.rol == 'paciente' else 'Recetas Médicas & Control de Caja' }}</h2>
+        <p>Emisión de prescripciones clínicas, cobros y abonos de tratamientos</p>
+      </div>
+      <div class="top-actions">
+        <div class="date">{{ today }} · Hoy</div>
+        <div class="avatar-top">{{ user.nombre[0] }}{{ user.apellidos[0] }}</div>
+      </div>
+    </header>
+
+    <div class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for cat, msg in messages %}
+            <div class="flash-box {{ 'flash-error' if cat == 'error' else 'flash-success' }}">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <section class="stats" style="grid-template-columns: repeat(3, 1fr);">
+        <div class="stat-card">
+          <h4>Total Recetas</h4>
+          <div class="stat-number">{{ recetas|length }}</div>
+        </div>
+        <div class="stat-card">
+          <h4>Total Recaudado</h4>
+          <div class="stat-number green">${{ "{:,.2f}".format(total_recaudado) }}</div>
+        </div>
+        <div class="stat-card">
+          <h4>Saldo Pendiente</h4>
+          <div class="stat-number orange-text">${{ "{:,.2f}".format(total_pendiente) }}</div>
+        </div>
+      </section>
+
+      <div class="middle">
+        <!-- RECETAS -->
+        <section class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div>
+              <h3 class="panel-title">Prescripciones Médicas</h3>
+              <p class="panel-subtitle" style="margin-bottom:0;">Historial de recetas odontológicas</p>
+            </div>
+            {% if user.rol != 'paciente' %}
+            <button type="button" class="btn btn-primary" onclick="document.getElementById('modalReceta').classList.add('open')">+ Nueva Receta</button>
+            {% endif %}
+          </div>
+
+          {% for r in recetas %}
+          <div style="border:1px solid #e3ebf3;background:#f8fafc;border-radius:8px;padding:11px;margin-bottom:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+              <div>
+                <strong style="font-size:11px;color:#17263b;">{{ r.paciente_nombre }} {{ r.paciente_apellidos }} ({{ r.expediente }})</strong>
+                <div style="font-size:9px;color:#008dce;margin:2px 0;">{{ r.fecha }} · Dr(a). {{ r.medico_nombre }} {{ r.medico_apellidos }} · {{ r.diagnostico }}</div>
+              </div>
+              {% if user.rol != 'paciente' %}
+              <form method="POST" action="{{ url_for('eliminar_receta', receta_id=r.id) }}" onsubmit="return confirm('¿Eliminar esta receta?');">
+                <button type="submit" class="record-btn" style="color:#dc2626;">×</button>
+              </form>
+              {% endif %}
+            </div>
+            <p style="font-size:10px;color:#354961;margin-top:6px;white-space:pre-line;">{{ r.medicamentos }}</p>
+            <small style="color:#64748b;font-size:9px;">Indicaciones: {{ r.indicaciones }}</small>
+          </div>
+          {% else %}
+          <p style="font-size:10px;color:#8291a5;">No hay recetas médicas registradas.</p>
+          {% endfor %}
+        </section>
+
+        
+        <section class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div>
+              <h3 class="panel-title">Control de Caja & Pagos</h3>
+              <p class="panel-subtitle" style="margin-bottom:0;">Conceptos, abonos y folios</p>
+            </div>
+            {% if user.rol != 'paciente' %}
+            <button type="button" class="btn btn-green" onclick="document.getElementById('modalPago').classList.add('open')">+ Nuevo Cargo</button>
+            {% endif %}
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>FOLIO / PACIENTE</th>
+                  <th>CONCEPTO</th>
+                  <th>TOTAL / PAGADO</th>
+                  <th>ESTADO</th>
+                  {% if user.rol != 'paciente' %}<th>CAJA</th>{% endif %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for pg in pagos %}
+                <tr>
+                  <td>
+                    <strong class="patient-id">{{ pg.folio }}</strong>
+                    <small>{{ pg.paciente_nombre }} {{ pg.paciente_apellidos }}</small>
+                  </td>
+                  <td><strong>{{ pg.concepto }}</strong><small>{{ pg.fecha }} · {{ pg.metodo_pago }}</small></td>
+                  <td>
+                    <strong>${{ "{:,.2f}".format(pg.monto) }}</strong>
+                    <small>Pagado: ${{ "{:,.2f}".format(pg.monto_pagado) }}</small>
+                  </td>
+                  <td><span class="state {{ 'in' if pg.estado == 'Pagado' else ('waiting' if pg.estado == 'Parcial' else 'cancelled') }}">{{ pg.estado }}</span></td>
+                  {% if user.rol != 'paciente' %}
+                  <td>
+                    <div style="display:flex;gap:5px;align-items:center;">
+                      {% if pg.estado != 'Pagado' %}
+                      <button type="button" class="record-btn" onclick="abrirAbono({{ pg.id }}, '{{ pg.folio }}', {{ (pg.monto - pg.monto_pagado)|round(2) }})">Abonar</button>
+                      {% endif %}
+                      {% if user.rol == 'admin' %}
+                      <form method="POST" action="{{ url_for('eliminar_pago', pago_id=pg.id) }}" onsubmit="return confirm('¿Eliminar movimiento {{ pg.folio }}?');">
+                        <button type="submit" class="record-btn" style="color:#dc2626;">×</button>
+                      </form>
+                      {% endif %}
+                    </div>
+                  </td>
+                  {% endif %}
+                </tr>
+                {% else %}
+                <tr><td colspan="5" style="text-align:center;color:#8291a5;padding:18px;">Sin movimientos financieros registrados.</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+{% if user.rol != 'paciente' %}
+
+<div class="modal-overlay" id="modalReceta">
+  <div class="modal">
+    <h3>Nueva Prescripción Médica</h3>
+    <form method="POST" action="{{ url_for('crear_receta') }}">
+      <div class="form-group">
+        <label>Paciente *</label>
+        <select name="paciente_id" required>
+          {% for p in pacientes %}
+            <option value="{{ p.id }}">{{ p.expediente }} · {{ p.nombre }} {{ p.apellidos }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group"><label>Diagnóstico *</label><input type="text" name="diagnostico" required></div>
+      <div class="form-group"><label>Medicamentos y Dosis *</label><textarea name="medicamentos" rows="3" required></textarea></div>
+      <div class="form-group"><label>Indicaciones *</label><textarea name="indicaciones" rows="2" required></textarea></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-light" onclick="document.getElementById('modalReceta').classList.remove('open')">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Emitir Receta</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<div class="modal-overlay" id="modalPago">
+  <div class="modal">
+    <h3>Registrar Cargo o Pago</h3>
+    <form method="POST" action="{{ url_for('crear_pago') }}">
+      <div class="form-group">
+        <label>Paciente *</label>
+        <select name="paciente_id" required>
+          {% for p in pacientes %}
+            <option value="{{ p.id }}">{{ p.expediente }} · {{ p.nombre }} {{ p.apellidos }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group"><label>Concepto *</label><input type="text" name="concepto" required placeholder="Ej. Profilaxis Ultrasónica"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Monto Total *</label><input type="number" step="0.01" name="monto" required value="55"></div>
+        <div class="form-group"><label>Monto Pagado Hoy</label><input type="number" step="0.01" name="monto_pagado" value="0"></div>
+      </div>
+      <div class="form-group">
+        <label>Método de Pago</label>
+        <select name="metodo_pago">
+          <option value="Efectivo">Efectivo</option>
+          <option value="Tarjeta">Tarjeta</option>
+          <option value="Transferencia">Transferencia</option>
+          <option value="Pendiente">Pendiente</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-light" onclick="document.getElementById('modalPago').classList.remove('open')">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Registrar en Caja</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+<div class="modal-overlay" id="modalAbono">
+  <div class="modal">
+    <h3>Registrar Abono · <span id="abonoFolio"></span></h3>
+    <form method="POST" id="formAbono">
+      <div class="form-row">
+        <div class="form-group"><label>Monto del Abono *</label><input type="number" step="0.01" name="abono" id="abonoInput" required></div>
+        <div class="form-group">
+          <label>Método de Pago</label>
+          <select name="metodo_pago">
+            <option value="Efectivo">Efectivo</option>
+            <option value="Tarjeta">Tarjeta</option>
+            <option value="Transferencia">Transferencia</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-light" onclick="document.getElementById('modalAbono').classList.remove('open')">Cancelar</button>
+        <button type="submit" class="btn btn-green">Confirmar Abono</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endif %}
+
+<script>
+  function abrirAbono(id, folio, restante) {
+    document.getElementById("abonoFolio").textContent = folio;
+    document.getElementById("formAbono").action = "/pagos/abonar/" + id;
+    document.getElementById("abonoInput").value = restante;
+    document.getElementById("modalAbono").classList.add("open");
+  }
+</script>
+</body>
+</html>

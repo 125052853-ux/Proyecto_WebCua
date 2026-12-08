@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil & Registro - DentalClinic</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='Style.css') }}">
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">D</div>
+      <div>
+        <strong>DentalClinic</strong>
+        <small>GESTIÓN ODONTOLÓGICA</small>
+      </div>
+    </div>
+
+    <div class="role-box">● &nbsp; ROL: {{ 'ADMINISTRADOR' if user.rol == 'admin' else ('MÉDICO / ODONTÓLOGO' if user.rol == 'doctor' else 'PACIENTE') }}</div>
+
+    <nav class="menu">
+      <a class="menu-item" href="{{ url_for('dashboard') }}"><span>▦</span><span>{{ 'Mi Portal' if user.rol == 'paciente' else 'Dashboard General' }}</span></a>
+      {% if user.rol != 'paciente' %}
+      <a class="menu-item" href="{{ url_for('gestion_pacientes') }}"><span>♟</span><span>Gestión Pacientes</span></a>
+      <a class="menu-item" href="{{ url_for('gestion_medicos') }}"><span>▣</span><span>Gestión Médicos</span></a>
+      {% endif %}
+      <a class="menu-item" href="{{ url_for('citas') }}"><span>▤</span><span>{{ 'Mis Citas & Agendar' if user.rol == 'paciente' else 'Agenda y Citas' }}</span></a>
+      <a class="menu-item" href="{{ url_for('servicios') }}"><span>✦</span><span>{{ 'Mi Odontograma' if user.rol == 'paciente' else 'Odontograma & Servicios' }}</span></a>
+      <a class="menu-item" href="{{ url_for('recetas_pagos') }}"><span>💳</span><span>{{ 'Recetas & Pagos' if user.rol == 'paciente' else 'Recetas & Caja' }}</span></a>
+      <a class="menu-item active" href="{{ url_for('perfil') }}"><span>♙</span><span>{{ 'Mi Perfil' if user.rol == 'paciente' else 'Perfil & Registro' }}</span></a>
+    </nav>
+
+    <div class="sidebar-user">
+      <div class="avatar">{{ user.nombre[0] }}</div>
+      <div>
+        <strong>{{ user.nombre }} {{ user.apellidos }}</strong>
+        <small>Clínica OdontoCare</small>
+      </div>
+    </div>
+    <a class="logout-link" href="{{ url_for('logout') }}">Cerrar Sesión</a>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="page-title">
+        <h2>Perfil Profesional & Formulario de Registro</h2>
+        <p>Actualización de credenciales clínicas, especialidad y asignación de box</p>
+      </div>
+      <div class="top-actions">
+        <div class="date">{{ today }} · Hoy</div>
+        <div class="avatar-top">{{ user.nombre[0] }}{{ user.apellidos[0] }}</div>
+      </div>
+    </header>
+
+    <div class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for cat, msg in messages %}
+            <div class="flash-box {{ 'flash-error' if cat == 'error' else 'flash-success' }}">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <div class="profile-grid">
+        
+        <aside class="panel" style="display:flex;flex-direction:column;align-items:center;text-align:center;">
+          <div class="doctor-avatar" style="width:72px;height:72px;font-size:24px;margin-bottom:10px;">
+            {{ user.nombre[0] }}{{ user.apellidos[0] }}
+          </div>
+          <h3 style="font-size:15px;color:#17263b;">{{ user.nombre }} {{ user.apellidos }}</h3>
+          <p style="font-size:11px;color:#008dce;font-weight:bold;margin:4px 0;">
+            {{ medico.especialidad if medico else ('Administración Clínica' if user.rol == 'admin' else 'Paciente Registrado') }}
+          </p>
+          <p style="font-size:10px;color:#8291a5;margin-bottom:16px;">
+            {% if medico %}Cédula Profesional: {{ medico.cedula }}{% elif paciente %}Expediente: {{ paciente.expediente }}{% else %}ID Usuario #{{ user.id }}{% endif %}
+          </p>
+
+          <div style="width:100%;text-align:left;border-top:1px solid #edf2f7;padding-top:14px;font-size:10px;display:flex;flex-direction:column;gap:10px;">
+            <div>
+              <span style="color:#8291a5;font-size:8px;display:block;font-weight:bold;">ESTADO DE CUENTA</span>
+              <strong class="green">{{ user.estado }} / Verificado</strong>
+            </div>
+            {% if medico %}
+            <div>
+              <span style="color:#8291a5;font-size:8px;display:block;font-weight:bold;">SILLÓN PRINCIPAL</span>
+              <strong>{{ medico.sillon_nombre or 'Sin asignar' }} ({{ medico.turno }})</strong>
+            </div>
+            {% endif %}
+            <div>
+              <span style="color:#8291a5;font-size:8px;display:block;font-weight:bold;">CORREO INSTITUCIONAL</span>
+              <strong>{{ user.email }}</strong>
+            </div>
+            <div>
+              <span style="color:#8291a5;font-size:8px;display:block;font-weight:bold;">TELÉFONO DE CONTACTO</span>
+              <strong>{{ user.telefono or 'No registrado' }}</strong>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-light" style="width:100%;margin-top:18px;" onclick="document.getElementById('modalPassword').classList.add('open')">
+            Cambiar Contraseña
+          </button>
+        </aside>
+
+        
+        <section class="panel">
+          <h3 class="panel-title" style="font-size:14px;margin-bottom:12px;">Formulario de Edición de Ficha Profesional</h3>
+
+          <div class="tabs-bar">
+            <button type="button" class="tab-btn active" onclick="cambiarTab('tab1', this)">1. Datos Personales</button>
+            <button type="button" class="tab-btn" onclick="cambiarTab('tab2', this)">2. Especialidad & Horarios</button>
+            <button type="button" class="tab-btn" onclick="cambiarTab('tab3', this)">3. Sillón & Permisos</button>
+          </div>
+
+          <form method="POST" action="{{ url_for('perfil') }}">
+            
+            <div id="tab1" class="tab-panel">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Nombre Completo *</label>
+                  <input type="text" name="nombre" value="{{ user.nombre }}" required>
+                </div>
+                <div class="form-group">
+                  <label>Apellidos *</label>
+                  <input type="text" name="apellidos" value="{{ user.apellidos }}" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>{{ 'Cédula Profesional Odontológica' if user.rol != 'paciente' else 'Alergias Registradas' }}</label>
+                  {% if user.rol == 'paciente' %}
+                    <input type="text" name="alergias" value="{{ paciente.alergias if paciente else 'Ninguna conocida' }}">
+                  {% else %}
+                    <input type="text" name="cedula" value="{{ medico.cedula if medico else user.cedula_profesional }}">
+                  {% endif %}
+                </div>
+                <div class="form-group">
+                  <label>Correo Institucional *</label>
+                  <input type="email" name="email" value="{{ user.email }}" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Teléfono Directo / WhatsApp *</label>
+                  <input type="tel" name="telefono" value="{{ user.telefono }}" required>
+                </div>
+                {% if user.rol == 'paciente' and paciente %}
+                <div class="form-group">
+                  <label>Edad</label>
+                  <input type="number" name="edad" value="{{ paciente.edad }}" min="1" max="120">
+                </div>
+                {% else %}
+                <div class="form-group">
+                  <label>Estado de Cuenta</label>
+                  <input type="text" value="{{ user.estado }}" disabled style="background:#f8fafc;">
+                </div>
+                {% endif %}
+              </div>
+            </div>
+
+            
+            <div id="tab2" class="tab-panel" style="display:none;">
+              {% if medico %}
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Especialidad Clínica Principal *</label>
+                  <input type="text" name="especialidad" value="{{ medico.especialidad }}">
+                </div>
+                <div class="form-group">
+                  <label>Turno Asignado *</label>
+                  <input type="text" name="turno" value="{{ medico.turno }}">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Días de Atención *</label>
+                <input type="text" name="dias_atencion" value="{{ medico.dias_atencion }}">
+              </div>
+              <div class="form-group">
+                <label>Observaciones Clínicas & Certificaciones</label>
+                <textarea name="observaciones" rows="3">{{ medico.observaciones or '' }}</textarea>
+              </div>
+              {% else %}
+              <p style="font-size:11px;color:#64748b;padding:12px 0;">
+                Esta sección aplica a cuentas de Odontólogo. Tu rol actual es <strong>{{ user.rol|upper }}</strong>.
+              </p>
+              {% endif %}
+            </div>
+
+            
+            <div id="tab3" class="tab-panel" style="display:none;">
+              {% if medico %}
+              <div class="form-group">
+                <label>Sillón Quirúrgico Asignado</label>
+                <select name="sillon_id">
+                  <option value="">Sin asignar</option>
+                  {% for s in sillones %}
+                    <option value="{{ s.id }}" {{ 'selected' if medico.sillon_id == s.id else '' }}>{{ s.nombre }} ({{ s.area }})</option>
+                  {% endfor %}
+                </select>
+              </div>
+              {% endif %}
+              <div style="background:#f8fafc;border:1px solid #e4ebf3;border-radius:8px;padding:12px;font-size:10px;color:#354961;">
+                <strong>Permisos del Rol Actual ({{ user.rol|upper }}):</strong>
+                <ul style="margin:6px 0 0 18px;line-height:1.7;">
+                  {% if user.rol == 'admin' %}
+                    <li>Gestión total de pacientes, médicos, sillones y arancel de servicios.</li>
+                    <li>Control de agenda clínica, recetas médicas y caja de pagos.</li>
+                  {% elif user.rol == 'doctor' %}
+                    <li>Consulta y edición de pacientes, agenda clínica y odontogramas FDI.</li>
+                    <li>Emisión de recetas médicas y cierre de consultas con carga de honorarios.</li>
+                  {% else %}
+                    <li>Visualización de citas propias, reagendado y confirmación "Estoy en Sala".</li>
+                    <li>Consulta de odontograma propio, recetas médicas y estado de cuenta.</li>
+                  {% endif %}
+                </ul>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;gap:10px;border-top:1px solid #edf2f7;padding-top:14px;margin-top:14px;">
+              <a href="{{ url_for('perfil') }}" class="btn btn-light">Descartar</a>
+              <button type="submit" class="btn btn-primary">Guardar Cambios Clínicos</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+
+<div class="modal-overlay" id="modalPassword">
+  <div class="modal">
+    <h3>Cambiar Contraseña Clínica</h3>
+    <form method="POST" action="{{ url_for('cambiar_password') }}">
+      <div class="form-group">
+        <label>Contraseña Actual *</label>
+        <input type="password" name="current_password" required>
+      </div>
+      <div class="form-group">
+        <label>Nueva Contraseña (mínimo 8 caracteres) *</label>
+        <input type="password" name="new_password" minlength="8" required>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-light" onclick="document.getElementById('modalPassword').classList.remove('open')">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Actualizar Contraseña</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  function cambiarTab(id, btn) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.querySelectorAll(".tab-panel").forEach(p => p.style.display = "none");
+    document.getElementById(id).style.display = "block";
+  }
+</script>
+</body>
+</html>

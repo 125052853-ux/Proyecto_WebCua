@@ -1,621 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portal de Paciente - DentalClinic</title>
-
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-body {
-  background: #f5f8fc;
-  color: #1d2b42;
-  font-size: 12px;
-}
-
-.layout {
-  display: flex;
-  min-height: 100vh;
-}
-
-/* SIDEBAR */
-.sidebar {
-  width: 166px;
-  background: #0b2742;
-  color: #91a7c0;
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-}
-
-.logo {
-  padding: 16px 14px;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  border-bottom: 1px solid #1c3956;
-}
-
-.logo-icon {
-  background: #078bcb;
-  color: white;
-  width: 24px;
-  height: 24px;
-  display: grid;
-  place-items: center;
-  border-radius: 7px;
-  font-weight: bold;
-}
-
-.logo strong {
-  font-size: 11px;
-  color: white;
-}
-
-.logo small {
-  display: block;
-  color: #92a9c2;
-  font-size: 7px;
-  margin-top: 2px;
-}
-
-.role-box {
-  background: #153553;
-  margin: 13px;
-  padding: 8px;
-  border-radius: 6px;
-  font-size: 8px;
-  color: #e0ebf7;
-}
-
-.menu {
-  padding: 4px 9px;
-}
-
-.menu-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 11px 9px;
-  margin-bottom: 3px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 10px;
-  color: #8ea4bd;
-}
-
-.menu-item:hover {
-  background: #173b5d;
-  color: white;
-}
-
-.menu-item.active {
-  background: #078bcb;
-  color: white;
-}
-
-.sidebar-user {
-  margin: auto 9px 12px;
-  padding: 10px;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  background: #153555;
-  border-radius: 8px;
-}
-
-.avatar {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #008dce;
-  color: white;
-  display: grid;
-  place-items: center;
-}
-
-.sidebar-user strong {
-  color: white;
-  font-size: 8px;
-}
-
-.sidebar-user small {
-  display: block;
-  color: #8da8c4;
-  font-size: 7px;
-  margin-top: 3px;
-}
-
-/* MAIN */
-.main {
-  flex: 1;
-  min-width: 0;
-}
-
-.topbar {
-  background: white;
-  border-bottom: 1px solid #e5ebf3;
-  padding: 12px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-
-.page-title h2 {
-  color: #18263a;
-  font-size: 14px;
-}
-
-.page-title p {
-  color: #7e8da3;
-  font-size: 8px;
-  margin-top: 4px;
-}
-
-.top-actions {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-
-.search {
-  width: 205px;
-  padding: 8px;
-  border: 1px solid #e0e8f1;
-  background: #f8fafc;
-  border-radius: 6px;
-  font-size: 9px;
-  outline: none;
-}
-
-.search:focus {
-  border-color: #008dce;
-}
-
-.date {
-  background: #f0f8ff;
-  border: 1px solid #d0e8ff;
-  border-radius: 5px;
-  padding: 7px 10px;
-  color: #0087c9;
-  font-size: 8px;
-}
-
-.icon-btn {
-  padding: 8px;
-  background: #eff4f9;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.avatar-top {
-  background: #008dce;
-  color: white;
-  padding: 8px;
-  border-radius: 6px;
-  font-size: 9px;
-}
-
-/* CONTENT */
-.content {
-  padding: 16px 20px;
-}
-
-/* APPOINTMENT */
-.appointment {
-  background: #0c2946;
-  color: white;
-  border-radius: 10px;
-  margin-bottom: 12px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  min-height: 96px;
-}
-
-.appointment-accent {
-  width: 12px;
-  background: #008dce;
-  align-self: stretch;
-}
-
-.appointment-content {
-  padding: 14px 16px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex: 1;
-}
-
-.date-box {
-  width: 58px;
-  flex-shrink: 0;
-  text-align: center;
-}
-
-.date-box .today {
-  display: block;
-  background: #008dce;
-  border-radius: 6px;
-  padding: 6px;
-  font-size: 8px;
-  margin-bottom: 5px;
-}
-
-.date-box strong {
-  display: block;
-  font-size: 18px;
-}
-
-.date-box small {
-  display: block;
-  color: #b5c9de;
-  font-size: 8px;
-  margin-top: 3px;
-}
-
-.appointment-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.confirmed-badge {
-  display: inline-block;
-  background: #008dce;
-  padding: 5px 8px;
-  border-radius: 5px;
-  font-size: 8px;
-  margin-bottom: 8px;
-}
-
-.appointment-info h3 {
-  font-size: 12px;
-  margin-bottom: 5px;
-}
-
-.appointment-info p {
-  font-size: 8px;
-  color: #b3c5d8;
-  line-height: 1.6;
-}
-
-.appointment-info .extra {
-  color: #718ba6;
-}
-
-.appointment-actions {
-  display: flex;
-  gap: 6px;
-}
-
-.btn {
-  border: none;
-  border-radius: 6px;
-  padding: 9px 11px;
-  cursor: pointer;
-  font-size: 8px;
-}
-
-.btn-green {
-  background: #00b88b;
-  color: white;
-}
-
-.btn-dark {
-  background: #172e49;
-  color: #c9d5e4;
-  border: 1px solid #2a415c;
-}
-
-.btn-blue {
-  background: #008dce;
-  color: white;
-}
-
-.btn:hover {
-  opacity: .85;
-}
-
-/* STATS */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.stat {
-  background: white;
-  border: 1px solid #e4ebf3;
-  border-radius: 9px;
-  padding: 13px;
-}
-
-.stat h4 {
-  color: #64748b;
-  font-size: 8px;
-  font-weight: normal;
-  text-transform: uppercase;
-}
-
-.stat-number {
-  font-size: 16px;
-  font-weight: bold;
-  margin: 5px 0;
-  color: #1c2b43;
-}
-
-.stat small {
-  display: block;
-  font-size: 8px;
-  color: #8593a7;
-}
-
-.blue-text {
-  color: #008dce !important;
-}
-
-.green-text {
-  color: #00a67a !important;
-}
-
-.orange-text {
-  color: #ff9d00 !important;
-}
-
-/* PANELS */
-.panels {
-  display: grid;
-  grid-template-columns: 1.45fr .8fr;
-  gap: 12px;
-}
-
-.panel {
-  background: white;
-  border: 1px solid #e4ebf3;
-  border-radius: 9px;
-  padding: 14px;
-}
-
-.panel h3 {
-  font-size: 10px;
-  color: #24334a;
-  margin-bottom: 4px;
-}
-
-.panel-subtitle {
-  color: #8291a5;
-  font-size: 8px;
-  margin-bottom: 12px;
-}
-
-/* HISTORY */
-.history-item {
-  border: 1px solid #e4ebf3;
-  background: #f8fafc;
-  padding: 11px;
-  border-radius: 7px;
-  display: flex;
-  gap: 9px;
-  margin-bottom: 8px;
-}
-
-.check {
-  background: #e0f2ff;
-  color: #008dce;
-  width: 19px;
-  height: 19px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 10px;
-}
-
-.history-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.history-info h4 {
-  font-size: 8px;
-  color: #23334a;
-  margin-bottom: 4px;
-}
-
-.history-info p {
-  color: #8593a7;
-  font-size: 8px;
-  margin-bottom: 4px;
-}
-
-.history-info .result {
-  color: #00a15e;
-  font-size: 8px;
-}
-
-.recipe-link {
-  color: #0085c8;
-  font-size: 8px;
-  font-weight: bold;
-  cursor: pointer;
-  white-space: nowrap;
-  align-self: center;
-}
-
-.recipe-link:hover {
-  text-decoration: underline;
-}
-
-/* RECOMMENDATIONS */
-.recommendation {
-  border: 1px solid;
-  padding: 12px;
-  border-radius: 7px;
-  margin-bottom: 8px;
-}
-
-.recommendation h4 {
-  font-size: 8px;
-  margin-bottom: 6px;
-}
-
-.recommendation p {
-  font-size: 8px;
-  line-height: 1.6;
-}
-
-.rec-green {
-  background: #f1fcf5;
-  border-color: #c5f3d4;
-  color: #13783b;
-}
-
-.rec-blue {
-  background: #f0f7ff;
-  border-color: #cce5ff;
-  color: #2264a4;
-}
-
-.rec-orange {
-  background: #fffaf0;
-  border-color: #ffe4a3;
-  color: #b67c13;
-}
-
-.emergency {
-  background: #0c2946;
-  color: white;
-  padding: 12px;
-  border-radius: 7px;
-  margin-top: 10px;
-}
-
-.emergency strong {
-  font-size: 8px;
-}
-
-.emergency p {
-  color: #a9bfd5;
-  font-size: 8px;
-  margin-top: 5px;
-}
-
-/* RESPONSIVE */
-@media(max-width: 1000px) {
-  .stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .panels {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media(max-width: 700px) {
-  .sidebar {
-    width: 55px;
-  }
-
-  .logo {
-    justify-content: center;
-    padding: 12px 4px;
-  }
-
-  .logo div:not(.logo-icon),
-  .role-box,
-  .menu-item span:not(:first-child),
-  .sidebar-user div:not(.avatar) {
-    display: none;
-  }
-
-  .menu {
-    padding: 5px;
-  }
-
-  .menu-item {
-    justify-content: center;
-    padding: 12px 4px;
-  }
-
-  .sidebar-user {
-    justify-content: center;
-    padding: 7px 3px;
-  }
-
-  .topbar {
-    padding: 10px;
-  }
-
-  .page-title p {
-    display: none;
-  }
-
-  .search {
-    width: 120px;
-  }
-
-  .content {
-    padding: 10px;
-  }
-
-  .appointment-content {
-    flex-wrap: wrap;
-    padding: 12px;
-  }
-
-  .appointment-actions {
-    width: 100%;
-  }
-
-  .appointment-actions button {
-    flex: 1;
-  }
-
-  .date {
-    display: none;
-  }
-
-  .history-item {
-    flex-wrap: wrap;
-  }
-
-  .recipe-link {
-    margin-left: 28px;
-  }
-}
-
-@media(max-width: 420px) {
-  .stats {
-    grid-template-columns: 1fr;
-  }
-
-  .appointment-info h3 {
-    font-size: 10px;
-  }
-
-  .appointment-content {
-    gap: 9px;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal de Paciente - DentalClinic</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='Style.css') }}">
 </head>
-
 <body>
-
 <div class="layout">
 
-  <!-- SIDEBAR -->
   <aside class="sidebar">
-
     <div class="logo">
       <div class="logo-icon">D</div>
       <div>
@@ -627,304 +21,174 @@ body {
     <div class="role-box">● &nbsp; ROL: PACIENTE</div>
 
     <nav class="menu">
-      <div class="menu-item active" onclick="cambiarMenu(this)">
-        <span>▦</span>
-        <span>Dashboard General</span>
-      </div>
-
-      <div class="menu-item" onclick="cambiarMenu(this)">
-        <span>♟</span>
-        <span>Gestión Pacientes</span>
-      </div>
-
-      <div class="menu-item" onclick="cambiarMenu(this)">
-        <span>▣</span>
-        <span>Gestión Médicos</span>
-      </div>
-
-      <div class="menu-item" onclick="cambiarMenu(this)">
-        <span>▤</span>
-        <span>Agenda y Citas</span>
-      </div>
-
-      <div class="menu-item" onclick="cambiarMenu(this)">
-        <span>✦</span>
-        <span>Odontograma & Servicios</span>
-      </div>
-
-      <div class="menu-item" onclick="cambiarMenu(this)">
-        <span>♙</span>
-        <span>Perfil & Registro</span>
-      </div>
+      <a class="menu-item active" href="{{ url_for('dashboard') }}"><span>▦</span><span>Mi Portal</span></a>
+      <a class="menu-item" href="{{ url_for('citas') }}"><span>▤</span><span>Mis Citas & Agendar</span></a>
+      <a class="menu-item" href="{{ url_for('servicios') }}"><span>✦</span><span>Mi Odontograma</span></a>
+      <a class="menu-item" href="{{ url_for('recetas_pagos') }}"><span>💳</span><span>Recetas & Pagos</span></a>
+      <a class="menu-item" href="{{ url_for('perfil') }}"><span>♙</span><span>Mi Perfil</span></a>
     </nav>
 
     <div class="sidebar-user">
-      <div class="avatar">D</div>
+      <div class="avatar">{{ user.nombre[0] }}</div>
       <div>
-        <strong>Daniela Valencia</strong>
-        <small>Clínica OdontoCare v2.4</small>
+        <strong>{{ user.nombre }} {{ user.apellidos }}</strong>
+        <small>{{ paciente.expediente if paciente else 'Paciente' }}</small>
       </div>
     </div>
-
+    <a class="logout-link" href="{{ url_for('logout') }}">Cerrar Sesión</a>
   </aside>
 
-  <!-- MAIN -->
   <main class="main">
-
     <header class="topbar">
-
       <div class="page-title">
-        <h2>Portal de Paciente · Uriel Manzano</h2>
-        <p>Expediente Clínico · Clínica Dental DentAll</p>
+        <h2>Portal de Paciente · {{ user.nombre }} {{ user.apellidos }}</h2>
+        <p>Expediente Clínico {{ paciente.expediente if paciente else '' }} · Clínica Dental DentAll</p>
       </div>
-
       <div class="top-actions">
-        <input
-          type="text"
-          class="search"
-          id="buscador"
-          placeholder="⌕ Buscar paciente, cita o historia clínica..."
-        >
-
-        <div class="date">14 Nov 2026 · Hoy</div>
-        <div class="icon-btn" onclick="alert('No tienes notificaciones nuevas')">♟</div>
-        <div class="avatar-top">DC</div>
+        <input type="text" class="search" id="buscador" placeholder="⌕ Buscar en mi historial...">
+        <div class="date">{{ today }} · Hoy</div>
+        <div class="avatar-top">{{ user.nombre[0] }}{{ user.apellidos[0] }}</div>
       </div>
-
     </header>
 
     <div class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for cat, msg in messages %}
+            <div class="flash-box {{ 'flash-error' if cat == 'error' else 'flash-success' }}">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
 
-      <!-- CITA -->
-      <section class="appointment">
-
-        <div class="appointment-accent"></div>
-
-        <div class="appointment-content">
-
-          <div class="date-box">
-            <span class="today">HOY</span>
-            <strong>14</strong>
-            <small>NOV 2026</small>
+      <section class="welcome">
+        {% if proxima_cita %}
+          <div>
+            <span class="state confirmed" style="margin-bottom:6px;">CITA {{ proxima_cita.estado|upper }} · {{ proxima_cita.fecha }}</span>
+            <h3>{{ proxima_cita.motivo }}</h3>
+            <p>Hora: <strong>{{ proxima_cita.hora_inicio }}</strong> · Odontólogo: <strong>{{ proxima_cita.medico_nombre }} {{ proxima_cita.medico_apellidos }}</strong> · Ubicación: <strong>{{ proxima_cita.sillon_nombre }}</strong></p>
           </div>
-
-          <div class="appointment-info">
-            <span class="confirmed-badge">CITA CONFIRMADA</span>
-
-            <h3>Control de Ortodoncia & Cambio de Arcos</h3>
-
-            <p>
-              Hora: <strong>09:00 AM</strong> · Odontólogo:
-              <strong>Dra. Karen Ramírez</strong> · Ubicación:
-              <strong>Sillón Quirúrgico Box 2</strong>
-            </p>
-
-            <p class="extra">
-              Indicaciones previas: Realizar cepillado riguroso antes de ingresar a box clínico.
-            </p>
+          <div class="welcome-actions">
+            <form method="POST" action="{{ url_for('actualizar_estado_cita', cita_id=proxima_cita.id) }}">
+              <input type="hidden" name="estado" value="En Espera">
+              <button type="submit" class="btn btn-green">Estoy en Sala</button>
+            </form>
+            <button type="button" class="btn btn-dark" onclick="document.getElementById('modalReagendar').classList.add('open')">Reagendar</button>
           </div>
-
-          <div class="appointment-actions">
-            <button class="btn btn-green" onclick="estoyEnSala()">Estoy en Sala</button>
-            <button class="btn btn-dark" onclick="reagendar()">Reagendar</button>
+        {% else %}
+          <div>
+            <h3>No tienes citas próximas programadas</h3>
+            <p>Agenda tu siguiente consulta dental desde la sección Mis Citas.</p>
           </div>
-
-        </div>
-
+          <a href="{{ url_for('citas') }}" class="btn btn-primary">+ Agendar Cita</a>
+        {% endif %}
       </section>
 
-      <!-- ESTADÍSTICAS -->
       <section class="stats">
-
         <div class="stat">
           <h4>Tratamiento activo</h4>
-          <div class="stat-number">Ortodoncia Vestibular</div>
-          <small class="blue-text">Fase 4 de 8 (Alineación)</small>
-          <div style="height:4px;background:#e6edf5;border-radius:5px;margin-top:8px">
-            <div style="width:62%;height:4px;background:#008dce;border-radius:5px"></div>
-          </div>
+          <div class="stat-number" style="font-size:14px;">{{ paciente.tratamiento_principal if paciente else 'Control' }}</div>
+          <small class="blue-text">{{ paciente.fase_tratamiento if paciente else '' }}</small>
         </div>
 
         <div class="stat">
           <h4>Piezas restauradas</h4>
-          <div class="stat-number">4 <span style="font-size:10px">piezas</span></div>
-          <small class="green-text">Sin caries activas detectadas</small>
+          <div class="stat-number">{{ piezas_restauradas }} <span style="font-size:10px">piezas</span></div>
+          <small class="green-text">Registradas en tu odontograma</small>
         </div>
 
         <div class="stat">
           <h4>Estado de cuenta</h4>
-          <div class="stat-number">$280 <span style="font-size:9px">USD</span></div>
-          <small>2 de 6 mensualidades restantes</small>
+          <div class="stat-number">${{ "{:,.0f}".format(saldo_pendiente) }} <span style="font-size:9px">MXN</span></div>
+          <small>{{ pagos_pendientes }} conceptos pendientes</small>
         </div>
 
         <div class="stat">
           <h4>Limpieza recomendada</h4>
-          <div class="stat-number green-text">Feb 2027</div>
-          <small class="green-text">Cada 6 meses para brackets</small>
+          <div class="stat-number green-text">{{ paciente.proxima_limpieza if paciente else 'Feb 2027' }}</div>
+          <small class="green-text">Control preventivo cada 6 meses</small>
         </div>
-
       </section>
 
-      <!-- HISTORIAL Y RECOMENDACIONES -->
       <section class="panels">
-
-        <!-- HISTORIAL -->
         <div class="panel">
-
           <h3>Mi Historial de Atenciones Odontológicas</h3>
-          <p class="panel-subtitle">
-            Procedimientos realizados y evolución de tu salud bucal
-          </p>
+          <p class="panel-subtitle">Procedimientos realizados y evolución de tu salud bucal</p>
 
           <div id="historial">
-
-            <div class="history-item">
-              <div class="check">✓</div>
-
-              <div class="history-info">
-                <h4>Profilaxis & Limpieza Dental con Ultrasonido</h4>
-                <p>14 Octubre 2026 · Dra. Elena Ríos · Sillón Box 1</p>
-                <div class="result">
-                  Resultado: Eliminación de sarro superficial sin sangrado
-                </div>
+            {% for h in historial %}
+            <div style="border:1px solid #e4ebf3;background:#f8fafc;padding:11px;border-radius:7px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+              <div>
+                <strong style="font-size:11px;color:#23334a;">✓ {{ h.motivo }}</strong>
+                <p style="color:#8593a7;font-size:9px;margin:2px 0;">{{ h.fecha }} · {{ h.hora_inicio }} · {{ h.medico_nombre }} {{ h.medico_apellidos }} · {{ h.sillon_nombre }}</p>
+                <span style="color:#00a15e;font-size:9px;">Estado: {{ h.estado }}</span>
               </div>
-
-              <span class="recipe-link" onclick="verReceta('Profilaxis y limpieza dental')">
-                Ver Receta
-              </span>
+              <a href="{{ url_for('recetas_pagos') }}" style="color:#0085c8;font-size:9px;font-weight:bold;">Ver Receta</a>
             </div>
-
-            <div class="history-item">
-              <div class="check">✓</div>
-
-              <div class="history-info">
-                <h4>Instalación de Brackets Metálicos Bimaxilares</h4>
-                <p>18 Agosto 2026 · Dr. Alejandro Morales · Sillón Box 2</p>
-                <div class="result">
-                  Resultado: Cementado directo de piezas 15 a 25 y 35 a 45
-                </div>
-              </div>
-
-              <span class="recipe-link" onclick="verReceta('Instalación de brackets')">
-                Ver Receta
-              </span>
-            </div>
-
-            <div class="history-item">
-              <div class="check">✓</div>
-
-              <div class="history-info">
-                <h4>Obturación con Resina Estética Pieza #16</h4>
-                <p>05 Julio 2026 · Dra. Elena Ríos · Sillón Box 1</p>
-                <div class="result">
-                  Resultado: Cavidad oclusal tratada con adhesivo de 5ta gen
-                </div>
-              </div>
-
-              <span class="recipe-link" onclick="verReceta('Obturación con resina')">
-                Ver Receta
-              </span>
-            </div>
-
+            {% else %}
+              <p style="font-size:10px;color:#8291a5;">Aún no tienes atenciones registradas.</p>
+            {% endfor %}
           </div>
-
         </div>
 
-        <!-- RECOMENDACIONES -->
         <div class="panel">
-
           <h3>Indicaciones del Especialista</h3>
-          <p class="panel-subtitle">
-            Recomendaciones personalizadas para tus brackets
-          </p>
+          <p class="panel-subtitle">Recomendaciones personalizadas para tu cuidado bucal</p>
 
-          <div class="recommendation rec-green">
-            <h4>1. Cepillo Interdental y Enhebradores</h4>
-            <p>
-              Utilizar después de cada comida bajo el arco de ortodoncia para evitar acumulación.
-            </p>
+          <div style="border:1px solid #c5f3d4;background:#f1fcf5;color:#13783b;padding:11px;border-radius:7px;margin-bottom:8px;">
+            <strong style="font-size:10px;">1. Cepillo Interdental y Enhebradores</strong>
+            <p style="font-size:9px;margin-top:3px;">Utilizar después de cada comida para evitar acumulación de placa.</p>
+          </div>
+          <div style="border:1px solid #cce5ff;background:#f0f7ff;color:#2264a4;padding:11px;border-radius:7px;margin-bottom:8px;">
+            <strong style="font-size:10px;">2. Cera de Alivio Ortodóntico</strong>
+            <p style="font-size:9px;margin-top:3px;">Aplicar en brackets posteriores si presenta roce en mucosa o encía.</p>
+          </div>
+          <div style="border:1px solid #ffe4a3;background:#fffaf0;color:#b67c13;padding:11px;border-radius:7px;margin-bottom:10px;">
+            <strong style="font-size:10px;">3. Evitar Alimentos Duros o Pegajosos</strong>
+            <p style="font-size:9px;margin-top:3px;">No masticar hielo, frutos secos enteros ni caramelos.</p>
           </div>
 
-          <div class="recommendation rec-blue">
-            <h4>2. Cera de Alivio Ortodóntico</h4>
-            <p>
-              Aplicar brackets posteriores si presenta roce en mucosa o encía durante el tratamiento.
-            </p>
+          <div style="background:#0c2946;color:white;padding:12px;border-radius:7px;">
+            <strong style="font-size:10px;">¿Urgencia Odontológica?</strong>
+            <p style="color:#a9bfd5;font-size:9px;margin:4px 0 8px;">Línea directa 24/7: (55) 8000-DENTALL</p>
+            <a href="{{ url_for('citas') }}" class="btn btn-blue">Solicitar Atención</a>
           </div>
-
-          <div class="recommendation rec-orange">
-            <h4>3. Evitar Alimentos Duros o Pegajosos</h4>
-            <p>
-              No masticar hielo, frutos secos enteros o caramelos para prevenir desprendimientos.
-            </p>
-          </div>
-
-          <div class="emergency">
-            <strong>¿Urgencia Odontológica?</strong>
-            <p>Línea directa 24/7: 55 8000-DENTALL</p>
-            <button class="btn btn-blue" style="margin-top:8px" onclick="llamarClinica()">
-              Contactar Clínica
-            </button>
-          </div>
-
         </div>
-
       </section>
-
     </div>
   </main>
-
 </div>
 
+{% if proxima_cita %}
+<div class="modal-overlay" id="modalReagendar">
+  <div class="modal">
+    <h3>Reagendar Cita</h3>
+    <form method="POST" action="{{ url_for('editar_cita', cita_id=proxima_cita.id) }}">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nueva Fecha *</label>
+          <input type="date" name="fecha" value="{{ proxima_cita.fecha }}" required>
+        </div>
+        <div class="form-group">
+          <label>Nueva Hora *</label>
+          <input type="time" name="hora_inicio" value="{{ proxima_cita.hora_inicio }}" required>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-light" onclick="document.getElementById('modalReagendar').classList.remove('open')">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Confirmar Reagenda</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endif %}
+
 <script>
-  // MENÚ LATERAL
-  function cambiarMenu(elemento) {
-    document.querySelectorAll(".menu-item").forEach(item => {
-      item.classList.remove("active");
-    });
-
-    elemento.classList.add("active");
-  }
-
-  // ESTOY EN SALA
-  function estoyEnSala() {
-    const confirmar = confirm("¿Confirmas que ya te encuentras en la sala de espera?");
-
-    if (confirmar) {
-      alert("Se notificó a la clínica que te encuentras en sala.");
-    }
-  }
-
-  // REAGENDAR
-  function reagendar() {
-    const fecha = prompt("Ingresa la fecha que deseas solicitar (DD/MM/AAAA):");
-
-    if (fecha) {
-      alert("Solicitud de reagenda enviada para: " + fecha);
-    }
-  }
-
-  // RECETAS
-  function verReceta(procedimiento) {
-    alert("Consultando receta de: " + procedimiento);
-  }
-
-  // CONTACTO
-  function llamarClinica() {
-    alert("Contactando con la clínica DentalClinic...");
-  }
-
-  // BUSCADOR DE HISTORIAL
   document.getElementById("buscador").addEventListener("input", function() {
     const texto = this.value.toLowerCase();
-
-    document.querySelectorAll("#historial .history-item").forEach(item => {
-      item.style.display = item.textContent.toLowerCase().includes(texto)
-        ? ""
-        : "none";
+    document.querySelectorAll("#historial > div").forEach(item => {
+      item.style.display = item.textContent.toLowerCase().includes(texto) ? "flex" : "none";
     });
   });
 </script>
-
 </body>
 </html>
